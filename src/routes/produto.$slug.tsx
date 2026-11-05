@@ -36,7 +36,7 @@ function ProductPage() {
   const images = [coverOf(p), ...p.gallery];
 
   const buy = async () => {
-    if (!user) return navigate({ to: "/entrar", search: { next: `/produto/${slug}` } });
+    if (!user) { navigate({ to: "/entrar", search: { next: `/produto/${slug}` } }); return; }
     setBusy(true);
     try {
       const { orderId } = await create({ data: { productId: p.id } });

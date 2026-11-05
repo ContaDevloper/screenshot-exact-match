@@ -47,14 +47,14 @@ function Admin() {
       youtube_id: form.youtube_id || null, cover_url: form.cover_url || null, featured: form.featured,
     };
     const { error } = editId ? await supabase.from("products").update(row).eq("id", editId) : await supabase.from("products").insert(row);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Produto salvo"); setForm(empty); setEditId(null); refresh();
   };
 
   const upload = async (p: Product, file: File) => {
     const path = `${p.id}/${file.name}`;
     const { error } = await supabase.storage.from("product-files").upload(path, file, { upsert: true });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await supabase.from("products").update({ file_path: path }).eq("id", p.id);
     toast.success("Arquivo enviado"); refresh();
   };
