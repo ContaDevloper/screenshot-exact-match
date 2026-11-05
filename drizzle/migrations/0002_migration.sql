@@ -1,0 +1,1 @@
+update public.products set youtube_id = null where slug = 'sistema-de-combate-pro';

@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; orders are only marked paid after re-fetching the payment from Mercado Pago (webhook and polling share syncPayment), so client or webhook bodies are never trusted.
+- Product files live in the private `product-files` bucket and are delivered only via short-lived signed URLs for paid orders; public buckets are blocked in this workspace, so product images are URLs or bundled assets.
