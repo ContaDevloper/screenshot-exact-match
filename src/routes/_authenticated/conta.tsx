@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/catalog";
-import { useDownload } from "./checkout.$id";
+import { useDownload } from "@/hooks/useDownload";
 
 export const Route = createFileRoute("/_authenticated/conta")({
   head: () => ({ meta: [{ title: "Minha conta — NRG LOJA" }, { name: "robots", content: "noindex" }] }),

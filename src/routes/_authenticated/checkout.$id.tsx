@@ -1,29 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
 import { CheckCircle2, Copy, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { getOrder, getDownloadUrl } from "@/lib/shop.functions";
+import { getOrder } from "@/lib/shop.functions";
+import { useDownload } from "@/hooks/useDownload";
 import { formatPrice } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/checkout/$id")({
   head: () => ({ meta: [{ title: "Pagamento Pix — NRG LOJA" }, { name: "robots", content: "noindex" }] }),
   component: Checkout,
 });
-
-export function useDownload() {
-  const dl = useServerFn(getDownloadUrl);
-  const [busy, setBusy] = useState(false);
-  const run = async (orderId: string) => {
-    setBusy(true);
-    try {
-      const { url } = await dl({ data: { orderId } });
-      window.location.href = url;
-    } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
-  };
-  return { run, busy };
-}
 
 function Checkout() {
   const { id } = Route.useParams();
