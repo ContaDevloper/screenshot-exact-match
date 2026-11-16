@@ -15,6 +15,7 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
+import { Route as AuthenticatedVenderRouteImport } from './routes/_authenticated/vender'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 import { Route as AuthenticatedCheckoutIdRouteImport } from './routes/_authenticated/checkout.$id'
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
@@ -48,6 +49,11 @@ const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
   path: '/conta',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVenderRoute = AuthenticatedVenderRouteImport.update({
+  id: '/vender',
+  path: '/vender',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   id: '/produto/$slug',
   path: '/produto/$slug',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/produtos': typeof ProdutosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/conta': typeof AuthenticatedContaRoute
+  '/vender': typeof AuthenticatedVenderRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/checkout/$id': typeof AuthenticatedCheckoutIdRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/produtos': typeof ProdutosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/conta': typeof AuthenticatedContaRoute
+  '/vender': typeof AuthenticatedVenderRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/checkout/$id': typeof AuthenticatedCheckoutIdRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/produtos': typeof ProdutosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/conta': typeof AuthenticatedContaRoute
+  '/_authenticated/vender': typeof AuthenticatedVenderRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/_authenticated/checkout/$id': typeof AuthenticatedCheckoutIdRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/produtos'
     | '/admin'
     | '/conta'
+    | '/vender'
     | '/produto/$slug'
     | '/checkout/$id'
     | '/api/public/mercadopago-webhook'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
     | '/produtos'
     | '/admin'
     | '/conta'
+    | '/vender'
     | '/produto/$slug'
     | '/checkout/$id'
     | '/api/public/mercadopago-webhook'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '/produtos'
     | '/_authenticated/admin'
     | '/_authenticated/conta'
+    | '/_authenticated/vender'
     | '/produto/$slug'
     | '/_authenticated/checkout/$id'
     | '/api/public/mercadopago-webhook'
@@ -184,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedContaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/vender': {
+      id: '/_authenticated/vender'
+      path: '/vender'
+      fullPath: '/vender'
+      preLoaderRoute: typeof AuthenticatedVenderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/produto/$slug': {
       id: '/produto/$slug'
       path: '/produto/$slug'
@@ -211,12 +230,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedContaRoute: typeof AuthenticatedContaRoute
+  AuthenticatedVenderRoute: typeof AuthenticatedVenderRoute
   AuthenticatedCheckoutIdRoute: typeof AuthenticatedCheckoutIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedContaRoute: AuthenticatedContaRoute,
+  AuthenticatedVenderRoute: AuthenticatedVenderRoute,
   AuthenticatedCheckoutIdRoute: AuthenticatedCheckoutIdRoute,
 }
 

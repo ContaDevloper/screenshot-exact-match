@@ -72,9 +72,12 @@ export type Database = {
           features: string[]
           file_path: string | null
           gallery: string[]
+          game_pass_id: string | null
           id: string
           name: string
           price_cents: number
+          price_robux: number | null
+          seller_id: string | null
           short_description: string
           slug: string
           youtube_id: string | null
@@ -89,9 +92,12 @@ export type Database = {
           features?: string[]
           file_path?: string | null
           gallery?: string[]
+          game_pass_id?: string | null
           id?: string
           name: string
           price_cents?: number
+          price_robux?: number | null
+          seller_id?: string | null
           short_description?: string
           slug: string
           youtube_id?: string | null
@@ -106,14 +112,147 @@ export type Database = {
           features?: string[]
           file_path?: string | null
           gallery?: string[]
+          game_pass_id?: string | null
           id?: string
           name?: string
           price_cents?: number
+          price_robux?: number | null
+          seller_id?: string | null
           short_description?: string
           slug?: string
           youtube_id?: string | null
         }
         Relationships: []
+      }
+      roblox_identities: {
+        Row: {
+          roblox_user_id: string
+          user_id: string
+          verified_at: string
+        }
+        Insert: {
+          roblox_user_id: string
+          user_id: string
+          verified_at?: string
+        }
+        Update: {
+          roblox_user_id?: string
+          user_id?: string
+          verified_at?: string
+        }
+        Relationships: []
+      }
+      robux_sales: {
+        Row: {
+          buyer_id: string
+          commission_robux: number | null
+          created_at: string
+          game_pass_id: string
+          id: string
+          net_robux: number | null
+          paid_at: string | null
+          price_robux: number
+          product_id: string
+          roblox_user_id: string
+          seller_id: string
+          settlement_reference: string | null
+          settlement_status: string
+          status: string
+        }
+        Insert: {
+          buyer_id: string
+          commission_robux?: number | null
+          created_at?: string
+          game_pass_id: string
+          id?: string
+          net_robux?: number | null
+          paid_at?: string | null
+          price_robux: number
+          product_id: string
+          roblox_user_id: string
+          seller_id: string
+          settlement_reference?: string | null
+          settlement_status?: string
+          status?: string
+        }
+        Update: {
+          buyer_id?: string
+          commission_robux?: number | null
+          created_at?: string
+          game_pass_id?: string
+          id?: string
+          net_robux?: number | null
+          paid_at?: string | null
+          price_robux?: number
+          product_id?: string
+          roblox_user_id?: string
+          seller_id?: string
+          settlement_reference?: string | null
+          settlement_status?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "robux_sales_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seller_listings: {
+        Row: {
+          category: string
+          cover_url: string | null
+          created_at: string
+          description: string
+          file_path: string | null
+          game_pass_id: string
+          id: string
+          name: string
+          price_robux: number
+          product_id: string | null
+          seller_id: string
+          status: string
+        }
+        Insert: {
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          description?: string
+          file_path?: string | null
+          game_pass_id: string
+          id?: string
+          name: string
+          price_robux: number
+          product_id?: string | null
+          seller_id?: string
+          status?: string
+        }
+        Update: {
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          description?: string
+          file_path?: string | null
+          game_pass_id?: string
+          id?: string
+          name?: string
+          price_robux?: number
+          product_id?: string | null
+          seller_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seller_listings_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {

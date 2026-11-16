@@ -31,3 +31,5 @@ use the editor.
 
 - Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; orders are only marked paid after re-fetching the payment from Mercado Pago (webhook and polling share syncPayment), so client or webhook bodies are never trusted.
 - Product files live in the private `product-files` bucket and are delivered only via short-lived signed URLs for paid orders; public buckets are blocked in this workspace, so product images are URLs or bundled assets.
+- Third-party submissions use seller_listings, published products, and a separate robux_sales ledger to preserve legacy Pix orders; writes and signed uploads are authenticated server functions, with admin-only publication and settlement confirmation.
+- Roblox purchase creation remains fail-closed until identity, purchase evidence, and permitted usage are externally validated; no client-supplied identity, screenshot, or claimed payment may grant entitlement.
