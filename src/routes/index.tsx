@@ -9,9 +9,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "NRG LOJA — Scripts e Jogos Completos para Roblox" },
-      { name: "description", content: "Scripts avançados em Luau, jogos completos, mapas e interfaces para Roblox com entrega instantânea via Pix." },
+      { name: "description", content: "Scripts avançados em Luau, jogos completos, mapas e interfaces para Roblox com entrega protegida." },
       { property: "og:title", content: "NRG LOJA — Scripts e Jogos para Roblox" },
-      { property: "og:description", content: "Compre com Pix e receba seu arquivo na hora." },
+      { property: "og:description", content: "Criações para Roblox com arquivos protegidos." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/")({
 
 const perks = [
   { icon: Headphones, t: "Suporte rápido", d: "Ajuda direta com quem criou o produto." },
-  { icon: Zap, t: "Entrega instantânea", d: "Pagou no Pix, o download libera na hora." },
+  { icon: Zap, t: "Entrega protegida", d: "Arquivo liberado apenas após confirmar o pagamento." },
   { icon: Code2, t: "Códigos limpos", d: "Luau organizado, comentado e otimizado." },
 ];
 

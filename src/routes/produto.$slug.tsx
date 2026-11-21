@@ -5,17 +5,19 @@ import { useState } from "react";
 import { Check, QrCode } from "lucide-react";
 import { toast } from "sonner";
 import { productQuery } from "@/lib/queries";
-import { coverOf, formatPrice } from "@/lib/catalog";
-import { createOrder } from "@/lib/shop.functions";
+import { coverOf, productPrice } from "@/lib/catalog";
+import { startRobuxPurchase } from "@/lib/marketplace.functions";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/produto/$slug")({
   head: () => ({
     meta: [
       { title: "Produto — NRG LOJA" },
-      { name: "description", content: "Detalhes, vídeo e compra com Pix na NRG LOJA." },
+      { name: "description", content: "Detalhes, vídeo e produtos Roblox na NRG LOJA." },
       { property: "og:title", content: "Produto — NRG LOJA" },
-      { property: "og:description", content: "Compre com Pix e receba na hora." },
+      { property: "og:description", content: "Criações para Roblox com entrega protegida." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProductPage,
@@ -26,7 +28,7 @@ function ProductPage() {
   const { data: p, isLoading } = useQuery(productQuery(slug));
   const { user } = useAuth();
   const navigate = useNavigate();
-  const create = useServerFn(createOrder);
+  const create = useServerFn(startRobuxPurchase);
   const [busy, setBusy] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -82,11 +84,11 @@ function ProductPage() {
             <li key={f} className="flex gap-2 text-sm"><Check className="h-4 w-4 shrink-0 text-success" />{f}</li>
           ))}
         </ul>
-        <p className="mt-6 font-display text-3xl font-black text-primary">{formatPrice(p.price_cents)}</p>
-        <button onClick={buy} disabled={busy} className="btn-energy mt-4 flex w-full items-center justify-center gap-2 py-4">
-          <QrCode className="h-5 w-5" /> {busy ? "GERANDO PIX…" : "COMPRAR COM PIX"}
-        </button>
-        <p className="mt-3 text-center text-xs text-muted-foreground">Entrega automática após o pagamento.</p>
+        <p className="mt-6 font-display text-2xl font-black text-primary">{productPrice(p)}</p>
+        <Button onClick={buy} disabled={busy} className="btn-energy mt-4 h-auto min-h-12 w-full whitespace-normal py-4">
+          <QrCode className="h-5 w-5" /> {busy ? "VERIFICANDO…" : "COMPRAR COM ROBUX"}
+        </Button>
+        <p role="status" className="mt-3 text-center text-xs text-muted-foreground">Pagamento indisponível até conectar e validar o Roblox. Arquivo liberado somente após confirmação.</p>
       </aside>
     </div>
   );

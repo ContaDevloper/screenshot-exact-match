@@ -4,14 +4,16 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { CATEGORIES, formatPrice, type Product } from "@/lib/catalog";
+import { CATEGORIES, productPrice, type Product } from "@/lib/catalog";
+import { SellerReview } from "@/components/SellerReview";
+import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — NRG LOJA" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Admin — NRG LOJA", "Revise produtos de vendedores e acompanhe comissões na NRG LOJA."),
   component: Admin,
 });
 
-const empty = { name: "", slug: "", category: "Script", short_description: "", description: "", features: "", price: "", youtube_id: "", cover_url: "", gallery: "", featured: false };
+const empty = { name: "", slug: "", category: "Script", short_description: "", description: "", features: "", price: "", game_pass_id: "", youtube_id: "", cover_url: "", gallery: "", featured: false };
 
 function Admin() {
   const { isAdmin, loading } = useAuth();
@@ -32,7 +34,7 @@ function Admin() {
   const edit = (p: Product) => {
     setEditId(p.id);
     setForm({ name: p.name, slug: p.slug, category: p.category, short_description: p.short_description, description: p.description,
-      features: p.features.join("\n"), price: String(p.price_cents / 100), youtube_id: p.youtube_id ?? "", cover_url: p.cover_url ?? "",
+      features: p.features.join("\n"), price: p.price_robux === null ? "" : String(p.price_robux), game_pass_id: p.game_pass_id ?? "", youtube_id: p.youtube_id ?? "", cover_url: p.cover_url ?? "",
       gallery: p.gallery.join("\n"), featured: p.featured });
   };
 
@@ -43,7 +45,7 @@ function Admin() {
       category: form.category, short_description: form.short_description, description: form.description,
       features: form.features.split("\n").map((s) => s.trim()).filter(Boolean),
       gallery: form.gallery.split("\n").map((s) => s.trim()).filter(Boolean),
-      price_cents: Math.round(parseFloat(form.price.replace(",", ".")) * 100) || 0,
+      price_robux: Number(form.price), game_pass_id: form.game_pass_id || null,
       youtube_id: form.youtube_id || null, cover_url: form.cover_url || null, featured: form.featured,
     };
     const { error } = editId ? await supabase.from("products").update(row).eq("id", editId) : await supabase.from("products").insert(row);
@@ -60,6 +62,7 @@ function Admin() {
   };
 
   return (
+    <>
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2">
       <form onSubmit={save} className="card-neon space-y-3 p-6">
         <h1 className="text-xl font-black">{editId ? "Editar produto" : "Novo produto"}</h1>
@@ -69,8 +72,9 @@ function Admin() {
           <select className="field" value={form.category} onChange={(e) => set("category", e.target.value)}>
             {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
           </select>
-          <input className="field" required placeholder="Preço (R$)" value={form.price} onChange={(e) => set("price", e.target.value)} />
+          <input className="field" type="number" min={1} step={1} required placeholder="Preço em Robux" value={form.price} onChange={(e) => set("price", e.target.value)} />
         </div>
+        <input className="field" inputMode="numeric" pattern="[1-9][0-9]*" placeholder="ID do Game Pass" value={form.game_pass_id} onChange={(e) => set("game_pass_id", e.target.value)} />
         <input className="field" placeholder="Resumo curto" value={form.short_description} onChange={(e) => set("short_description", e.target.value)} />
         <textarea className="field" rows={4} placeholder="Descrição completa" value={form.description} onChange={(e) => set("description", e.target.value)} />
         <textarea className="field" rows={3} placeholder="Funções (uma por linha)" value={form.features} onChange={(e) => set("features", e.target.value)} />
@@ -91,7 +95,7 @@ function Admin() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold">{p.name}</p>
-                <p className="text-xs text-muted-foreground">{p.category} · {formatPrice(p.price_cents)}</p>
+                <p className="text-xs text-muted-foreground">{p.category} · {productPrice(p)}</p>
               </div>
               <button onClick={() => edit(p)} className="text-sm text-primary">Editar</button>
             </div>
@@ -103,5 +107,7 @@ function Admin() {
         ))}
       </div>
     </div>
+    <SellerReview />
+    </>
   );
 }

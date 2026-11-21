@@ -6,9 +6,10 @@ import { toast } from "sonner";
 import { getOrder } from "@/lib/shop.functions";
 import { useDownload } from "@/hooks/useDownload";
 import { formatPrice } from "@/lib/catalog";
+import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/checkout/$id")({
-  head: () => ({ meta: [{ title: "Pagamento Pix — NRG LOJA" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Pagamento Pix — NRG LOJA", "Consulte o status de um pedido Pix anterior na NRG LOJA."),
   component: Checkout,
 });
 
@@ -52,7 +53,7 @@ function Checkout() {
                 <label className="text-xs text-muted-foreground">Pix Copia e Cola</label>
                 <div className="mt-1 flex gap-2">
                   <input readOnly value={o.qr_code} className="field text-xs" />
-                  <button onClick={() => { navigator.clipboard.writeText(o.qr_code!); toast.success("Código copiado!"); }} className="btn-energy px-3" aria-label="Copiar">
+                  <button onClick={async () => { if (!o.qr_code) return; try { await navigator.clipboard.writeText(o.qr_code); toast.success("Código copiado!"); } catch { toast.error("Não foi possível copiar."); } }} className="btn-energy px-3" aria-label="Copiar">
                     <Copy className="h-4 w-4" />
                   </button>
                 </div>

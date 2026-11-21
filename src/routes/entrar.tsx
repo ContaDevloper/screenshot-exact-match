@@ -13,6 +13,7 @@ export const Route = createFileRoute("/entrar")({
       { name: "description", content: "Acesse sua conta para comprar e baixar seus produtos." },
       { property: "og:title", content: "Entrar — NRG LOJA" },
       { property: "og:description", content: "Acesse sua conta NRG LOJA." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Entrar,

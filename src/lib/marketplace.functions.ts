@@ -39,6 +39,7 @@ export const submitSellerListing = createServerFn({ method: "POST" }).middleware
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const folder = listing.file_path.slice(0, listing.file_path.lastIndexOf("/"));
     const filename = listing.file_path.split("/").pop();
+    if (!filename) throw new Error("Arquivo inválido.");
     const { data: objects, error: fileError } = await supabaseAdmin.storage.from("product-files").list(folder, { search: filename });
     if (fileError || !objects?.some((f) => f.name === filename)) throw new Error("O envio do arquivo ainda não terminou.");
     const { error } = await supabaseAdmin.from("seller_listings").update({ status: "pending" }).eq("id", data.id).eq("seller_id", context.userId).eq("status", "draft");
@@ -87,7 +88,7 @@ export const recordSettlement = createServerFn({ method: "POST" }).middleware([r
   });
 
 export const startRobuxPurchase = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ productId: z.string().uuid() }).parse(d)).handler(async () => requirePurchaseConnection());
+  .inputValidator((d) => z.object({ productId: z.string().uuid() }).parse(d)).handler(async (): Promise<{ orderId: string }> => requirePurchaseConnection());
 
 export const getRobuxDownload = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d)).handler(async ({ data, context }) => {

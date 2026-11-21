@@ -4,9 +4,16 @@ import { Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/catalog";
 import { useDownload } from "@/hooks/useDownload";
+import { privatePageHead } from "@/lib/page-head";
+import { useServerFn } from "@tanstack/react-start";
+import { getRobuxDownload } from "@/lib/marketplace.functions";
+import { formatRobux } from "@/lib/marketplace";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { useState } from "react";
 
 export const Route = createFileRoute("/_authenticated/conta")({
-  head: () => ({ meta: [{ title: "Minha conta — NRG LOJA" }, { name: "robots", content: "noindex" }] }),
+  head: () => privatePageHead("Minha conta — NRG LOJA", "Acompanhe suas compras e seus downloads protegidos na NRG LOJA."),
   component: Conta,
 });
 
@@ -15,12 +22,27 @@ const label: Record<string, string> = { paid: "Pago", pending: "Aguardando", fai
 function Conta() {
   const navigate = useNavigate();
   const { run, busy } = useDownload();
+  const robuxDownload = useServerFn(getRobuxDownload);
+  const [robuxBusy, setRobuxBusy] = useState(false);
+  const { data: robuxOrders = [], error: robuxError } = useQuery({ queryKey: ["my-robux-orders"], queryFn: async () => {
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) throw new Error("Entre novamente.");
+    const result = await supabase.from("robux_sales").select("*,products(name)").eq("buyer_id", auth.user.id).order("created_at", { ascending: false });
+    if (result.error) throw result.error;
+    return result.data;
+  } });
+  const downloadRobux = async (id: string) => {
+    setRobuxBusy(true);
+    try { const { url } = await robuxDownload({ data: { id } }); window.location.href = url; }
+    catch (e) { toast.error((e as Error).message); } finally { setRobuxBusy(false); }
+  };
   const { data = [] } = useQuery({
     queryKey: ["my-orders"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
+      if (!u.user) throw new Error("Entre novamente.");
       const { data, error } = await supabase.from("orders").select("*, products(name,slug)")
-        .eq("user_id", u.user!.id).order("created_at", { ascending: false });
+        .eq("user_id", u.user.id).order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -32,7 +54,13 @@ function Conta() {
         <h1 className="text-3xl font-black">Minhas compras</h1>
         <button onClick={async () => { await supabase.auth.signOut(); navigate({ to: "/" }); }} className="text-sm text-muted-foreground hover:text-foreground">Sair</button>
       </div>
-      {data.length === 0 ? (
+      <p className="mt-4 text-sm text-muted-foreground">Vendas em Robux aguardam a conexão com Roblox. Compras Pix anteriores continuam disponíveis.</p>
+      {robuxError && <p role="alert" className="mt-4 text-destructive">Não foi possível carregar suas compras em Robux.</p>}
+      <div className="mt-6 space-y-3">{robuxOrders.map((o) => <article key={o.id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border p-4">
+        <div><h2 className="font-bold">{o.products?.name}</h2><p className="mt-2 text-sm text-muted-foreground">{formatRobux(o.price_robux)} · {label[o.status]}</p></div>
+        {o.status === "paid" && o.paid_at && <Button disabled={robuxBusy} onClick={() => downloadRobux(o.id)}><Download />Baixar</Button>}
+      </article>)}</div>
+      {data.length === 0 && robuxOrders.length === 0 ? (
         <p className="mt-10 text-muted-foreground">Nenhuma compra ainda. <Link to="/produtos" className="text-primary">Ver produtos</Link></p>
       ) : (
         <div className="mt-8 space-y-3">

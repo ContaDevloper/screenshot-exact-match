@@ -3,6 +3,7 @@ import tycoon from "@/assets/p-tycoon.jpg";
 import arena from "@/assets/p-arena.jpg";
 import hero from "@/assets/hero.jpg";
 import type { Database } from "@/integrations/supabase/types";
+import { formatRobux } from "./marketplace";
 
 export type Product = Database["public"]["Tables"]["products"]["Row"];
 
@@ -22,3 +23,7 @@ export function formatPrice(cents: number) {
 }
 
 export const CATEGORIES = ["Jogo", "Script", "Mapa", "Interface"] as const;
+
+export function productPrice(p: Pick<Product, "price_robux">) {
+  return p.price_robux === null ? "Preço em Robux a definir" : formatRobux(p.price_robux);
+}

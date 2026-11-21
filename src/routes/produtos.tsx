@@ -12,6 +12,7 @@ export const Route = createFileRoute("/produtos")({
       { name: "description", content: "Catálogo de jogos, scripts Luau, mapas e interfaces para Roblox." },
       { property: "og:title", content: "Produtos — NRG LOJA" },
       { property: "og:description", content: "Jogos, scripts, mapas e interfaces para Roblox." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Produtos,
