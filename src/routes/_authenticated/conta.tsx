@@ -11,8 +11,11 @@ import { formatRobux } from "@/lib/marketplace";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useState } from "react";
+import { RobloxLink } from "@/components/RobloxLink";
+import { robloxAccountOptions } from "@/lib/roblox-link.queries";
 
 export const Route = createFileRoute("/_authenticated/conta")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(robloxAccountOptions()),
   head: () => privatePageHead("Minha conta — NRG LOJA", "Acompanhe suas compras e seus downloads protegidos na NRG LOJA."),
   component: Conta,
 });
@@ -54,6 +57,7 @@ function Conta() {
         <h1 className="text-3xl font-black">Minhas compras</h1>
         <button onClick={async () => { await supabase.auth.signOut(); navigate({ to: "/" }); }} className="text-sm text-muted-foreground hover:text-foreground">Sair</button>
       </div>
+      <RobloxLink />
       <p className="mt-4 text-sm text-muted-foreground">Vendas em Robux aguardam a conexão com Roblox. Compras Pix anteriores continuam disponíveis.</p>
       {robuxError && <p role="alert" className="mt-4 text-destructive">Não foi possível carregar suas compras em Robux.</p>}
       <div className="mt-6 space-y-3">{robuxOrders.map((o) => <article key={o.id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border p-4">

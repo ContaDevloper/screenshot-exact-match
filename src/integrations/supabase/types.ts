@@ -124,6 +124,30 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          id: string
+          roblox_avatar_url: string | null
+          roblox_user_id: string | null
+          roblox_username: string | null
+          roblox_verified: boolean
+        }
+        Insert: {
+          id: string
+          roblox_avatar_url?: string | null
+          roblox_user_id?: string | null
+          roblox_username?: string | null
+          roblox_verified?: boolean
+        }
+        Update: {
+          id?: string
+          roblox_avatar_url?: string | null
+          roblox_user_id?: string | null
+          roblox_username?: string | null
+          roblox_verified?: boolean
+        }
+        Relationships: []
+      }
       roblox_identities: {
         Row: {
           roblox_user_id: string
@@ -139,6 +163,54 @@ export type Database = {
           roblox_user_id?: string
           user_id?: string
           verified_at?: string
+        }
+        Relationships: []
+      }
+      roblox_verification_attempts: {
+        Row: {
+          attempts: number
+          roblox_user_id: string
+          window_start: string
+        }
+        Insert: {
+          attempts?: number
+          roblox_user_id: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          roblox_user_id?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      roblox_verifications: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          invalidated: boolean
+          pin_code: string
+          user_id: string
+          verified: boolean
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          invalidated?: boolean
+          pin_code: string
+          user_id: string
+          verified?: boolean
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invalidated?: boolean
+          pin_code?: string
+          user_id?: string
+          verified?: boolean
         }
         Relationships: []
       }
@@ -277,12 +349,43 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_roblox_pin: {
+        Args: { p_pin: string; p_roblox_id: string }
+        Returns: boolean
+      }
+      complete_roblox_pin: {
+        Args: {
+          p_avatar: string
+          p_pin: string
+          p_roblox_id: string
+          p_username: string
+        }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      issue_roblox_pin: {
+        Args: never
+        Returns: {
+          created_at: string
+          expires_at: string
+          id: string
+          invalidated: boolean
+          pin_code: string
+          user_id: string
+          verified: boolean
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "roblox_verifications"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
     }
     Enums: {
