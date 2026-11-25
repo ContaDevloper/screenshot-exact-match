@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // Set the verification game's Place ID here. No unrelated game is used as a fallback.
-export const ROBLOX_PLACE_ID: string | null = null;
+export const ROBLOX_PLACE_ID: string | null = "111761565407129";
 export const PIN_TTL_SECONDS = 300;
 export const robloxPinPayload = z.object({
   pin_code: z.string().regex(/^[0-9]{6}$/),
