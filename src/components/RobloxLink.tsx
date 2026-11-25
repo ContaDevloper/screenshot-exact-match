@@ -115,8 +115,7 @@ export function RobloxLink() {
             <p aria-live="off" className="text-sm tabular-nums text-muted-foreground">{remaining > 0 ? `Expira em ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}` : busy ? "Gerando código…" : "Código indisponível ou expirado"}</p>
           </div>
           <Button variant="outline" onClick={generate} disabled={busy || cooldown > 0 || !data.configured}><RefreshCw />{cooldown > 0 ? `Novo código em ${cooldown}s` : "Gerar Código"}</Button>
-          {ROBLOX_PLACE_ID ? <Button asChild disabled={remaining === 0}><a href={`https://www.roblox.com/games/${ROBLOX_PLACE_ID}`} target="_blank" rel="noopener noreferrer"><ExternalLink />Abrir Jogo de Verificação</a></Button> : <Button disabled><ExternalLink />Abrir Jogo de Verificação</Button>}
-          {!ROBLOX_PLACE_ID && <p className="text-center text-xs text-muted-foreground">Jogo de verificação ainda não definido.</p>}
+          <Button asChild><a href={ROBLOX_PLACE_ID ? `https://www.roblox.com/games/${ROBLOX_PLACE_ID}` : "https://www.roblox.com"} target="_blank" rel="noopener noreferrer"><ExternalLink />Abrir Jogo de Verificação</a></Button>
           {remaining > 0 && <p role="status" className="text-center text-xs text-muted-foreground">Aguardando confirmação no jogo…</p>}
         </DialogContent>
       </Dialog>
