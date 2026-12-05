@@ -43,6 +43,13 @@
       "when": 1795489637999,
       "tag": "0005_roblox_pin_linking",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796490035358,
+      "tag": "0006_bind_has_role_to_session",
+      "breakpoints": true
     }
   ]
 }

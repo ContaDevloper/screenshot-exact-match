@@ -27,6 +27,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string
@@ -82,6 +83,7 @@ export type Database = {
           slug: string
           youtube_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -132,6 +134,7 @@ export type Database = {
           roblox_username: string | null
           roblox_verified: boolean
         }
+        ComputedFields: never
         Insert: {
           id: string
           roblox_avatar_url?: string | null
@@ -154,6 +157,7 @@ export type Database = {
           user_id: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           roblox_user_id: string
           user_id: string
@@ -172,6 +176,7 @@ export type Database = {
           roblox_user_id: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           roblox_user_id: string
@@ -194,6 +199,7 @@ export type Database = {
           user_id: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -231,9 +237,10 @@ export type Database = {
           settlement_status: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           buyer_id: string
-          commission_robux?: number | null
+          commission_robux?: never
           created_at?: string
           game_pass_id: string
           id?: string
@@ -249,7 +256,7 @@ export type Database = {
         }
         Update: {
           buyer_id?: string
-          commission_robux?: number | null
+          commission_robux?: never
           created_at?: string
           game_pass_id?: string
           id?: string
@@ -288,6 +295,7 @@ export type Database = {
           seller_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           cover_url?: string | null
@@ -332,6 +340,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -370,7 +379,7 @@ export type Database = {
         Returns: boolean
       }
       issue_roblox_pin: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           expires_at: string
