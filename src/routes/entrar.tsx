@@ -19,7 +19,15 @@ export const Route = createFileRoute("/entrar")({
   component: Entrar,
 });
 
-const safe = (n?: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/conta");
+const safe = (n?: string) => {
+  if (!n || !n.startsWith("/") || n.startsWith("//") || /[\\\s]/.test(n)) return "/conta";
+  try {
+    const url = new URL(n, window.location.origin);
+    return url.origin === window.location.origin ? url.pathname + url.search + url.hash : "/conta";
+  } catch {
+    return "/conta";
+  }
+};
 
 function Entrar() {
   const { next } = Route.useSearch();
