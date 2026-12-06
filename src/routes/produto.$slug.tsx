@@ -9,6 +9,7 @@ import { coverOf, productPrice } from "@/lib/catalog";
 import { startRobuxPurchase } from "@/lib/marketplace.functions";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { ROBUX_TEST_PRODUCT_SLUG } from "@/lib/robux-test";
 
 export const Route = createFileRoute("/produto/$slug")({
   head: () => ({
@@ -36,13 +37,14 @@ function ProductPage() {
   if (!p) return <p className="p-12 text-center">Produto não encontrado. <Link to="/produtos" className="text-primary">Voltar</Link></p>;
 
   const images = [coverOf(p), ...p.gallery];
+  const isFlyingWoodTest = slug === ROBUX_TEST_PRODUCT_SLUG;
 
   const buy = async () => {
     if (!user) { navigate({ to: "/entrar", search: { next: `/produto/${slug}` } }); return; }
     setBusy(true);
     try {
       const { orderId } = await create({ data: { productId: p.id } });
-      navigate({ to: "/checkout/$id", params: { id: orderId } });
+      navigate({ to: "/robux/$id", params: { id: orderId } });
     } catch (e) {
       toast.error((e as Error).message);
     } finally { setBusy(false); }

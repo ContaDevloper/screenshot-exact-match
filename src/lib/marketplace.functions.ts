@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canDownloadRobux, requirePurchaseConnection } from "./marketplace";
+import { isRobuxTestProduct } from "./robux-test";
 
 const listingSchema = z.object({
   name: z.string().trim().min(3).max(120), category: z.enum(["Jogo", "Script", "Mapa", "Interface"]),
@@ -88,7 +89,24 @@ export const recordSettlement = createServerFn({ method: "POST" }).middleware([r
   });
 
 export const startRobuxPurchase = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ productId: z.string().uuid() }).parse(d)).handler(async (): Promise<{ orderId: string }> => requirePurchaseConnection());
+  .inputValidator((d) => z.object({ productId: z.string().uuid() }).parse(d)).handler(async ({ data, context }): Promise<{ orderId: string }> => {
+    const { data: product } = await context.supabase.from("products").select("*").eq("id", data.productId).maybeSingle();
+    if (!product || !isRobuxTestProduct(product)) requirePurchaseConnection();
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || !admin) throw new Error("Acesso negado");
+    const { data: rows, error } = await context.supabase.rpc("create_robux_test_order");
+    if (error) throw new Error(error.message);
+    const order = rows?.[0];
+    if (!order) throw new Error("Não foi possível criar o pedido de teste.");
+    return { orderId: order.id };
+  });
+
+export const getRobuxOrder = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d)).handler(async ({ data, context }) => {
+    const { data: sale, error } = await context.supabase.from("robux_sales").select("*,products(name,slug)").eq("id", data.id).maybeSingle();
+    if (error || !sale || sale.buyer_id !== context.userId) throw new Error("Pedido não encontrado");
+    return sale;
+  });
 
 export const getRobuxDownload = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d)).handler(async ({ data, context }) => {

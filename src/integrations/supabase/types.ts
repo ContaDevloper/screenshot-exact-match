@@ -362,6 +362,10 @@ export type Database = {
         Args: { p_pin: string; p_roblox_id: string }
         Returns: boolean
       }
+      check_robux_test_order: {
+        Args: { p_game_pass_id: string; p_roblox_id: string }
+        Returns: boolean
+      }
       complete_roblox_pin: {
         Args: {
           p_avatar: string
@@ -370,6 +374,35 @@ export type Database = {
           p_username: string
         }
         Returns: boolean
+      }
+      confirm_robux_test_purchase: {
+        Args: { p_game_pass_id: string; p_roblox_id: string }
+        Returns: boolean
+      }
+      create_robux_test_order: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          buyer_id: string
+          commission_robux: number | null
+          created_at: string
+          game_pass_id: string
+          id: string
+          net_robux: number | null
+          paid_at: string | null
+          price_robux: number
+          product_id: string
+          roblox_user_id: string
+          seller_id: string
+          settlement_reference: string | null
+          settlement_status: string
+          status: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "robux_sales"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       has_role: {
         Args: {

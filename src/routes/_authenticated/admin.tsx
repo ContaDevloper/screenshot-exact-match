@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -63,6 +63,12 @@ function Admin() {
 
   return (
     <>
+    <div className="mx-auto max-w-6xl px-4 pt-8">
+      <Link to="/produto/$slug" params={{ slug: "teste-flying-wood" }} className="card-neon flex flex-wrap items-center justify-between gap-3 p-5">
+        <div><h2 className="font-black">Teste Flying Wood</h2><p className="mt-1 text-sm text-muted-foreground">Pedido privado de 15 Robux no Tree Incremental. Pode gastar Robux de verdade.</p></div>
+        <span className="text-sm font-semibold text-primary">Abrir teste →</span>
+      </Link>
+    </div>
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2">
       <form onSubmit={save} className="card-neon space-y-3 p-6">
         <h1 className="text-xl font-black">{editId ? "Editar produto" : "Novo produto"}</h1>

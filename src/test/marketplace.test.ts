@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canDownloadRobux, commissionFor, requirePurchaseConnection } from "@/lib/marketplace";
+import { isRobuxTestProduct, ROBUX_TEST_GAME_PASS_ID, ROBUX_TEST_PRICE, robuxTestConfirmationPayload } from "@/lib/robux-test";
 
 describe("Marketplace rules", () => {
   it("allocates 10% of net Roblox proceeds, not the gross pass price", () => {
@@ -18,5 +19,20 @@ describe("Marketplace rules", () => {
   });
   it("cannot start a real purchase before the Roblox connection is validated", () => {
     expect(() => requirePurchaseConnection()).toThrow();
+  });
+  it("pins the admin-only fixture to Flying Wood at exactly 15 Robux", () => {
+    expect(ROBUX_TEST_GAME_PASS_ID).toBe("1793239396");
+    expect(ROBUX_TEST_PRICE).toBe(15);
+    expect(isRobuxTestProduct({ slug: "teste-flying-wood", game_pass_id: "1793239396", price_robux: 15, file_path: "private/test.rbxmx", active: false })).toBe(true);
+    expect(isRobuxTestProduct({ slug: "teste-flying-wood", game_pass_id: "1793239396", price_robux: 20, file_path: "private/test.rbxmx", active: false })).toBe(false);
+  });
+  it("cannot enable the test fixture as a public catalog product", () => {
+    expect(isRobuxTestProduct({ slug: "teste-flying-wood", game_pass_id: "1793239396", price_robux: 15, file_path: "private/test.rbxmx", active: true })).toBe(false);
+    expect(isRobuxTestProduct({ slug: "teste-flying-wood", game_pass_id: "1793239396", price_robux: 15, file_path: null, active: false })).toBe(false);
+  });
+  it("accepts only the verified player and pass fields from the game server", () => {
+    expect(robuxTestConfirmationPayload.safeParse({ roblox_user_id: 1802541842, game_pass_id: "1793239396" }).success).toBe(true);
+    expect(robuxTestConfirmationPayload.safeParse({ roblox_user_id: 1802541842, game_pass_id: "1793239396", buyer_id: "claimed" }).success).toBe(false);
+    expect(robuxTestConfirmationPayload.safeParse({ roblox_user_id: -1, game_pass_id: "1793239396" }).success).toBe(false);
   });
 });

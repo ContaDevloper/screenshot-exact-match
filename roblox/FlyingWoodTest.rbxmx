@@ -1,0 +1,13 @@
+<roblox xmlns:xmime="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <Item class="Folder" referent="RBX0">
+    <Properties>
+      <string name="Name">NRG_FlyingWood_Test</string>
+    </Properties>
+    <Item class="StringValue" referent="RBX1">
+      <Properties>
+        <string name="Name">LEIA-ME</string>
+        <string name="Value">Arquivo de teste da NRG LOJA. Nao contem scripts, comandos ou codigo executavel. Pode ser apagado apos validar o download.</string>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
