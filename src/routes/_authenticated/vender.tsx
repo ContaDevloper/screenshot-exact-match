@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Upload, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { SellerTutorial } from "@/components/SellerTutorial";
 import { CommissionLedger } from "@/components/CommissionLedger";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES } from "@/lib/catalog";
@@ -65,6 +66,7 @@ function Seller() {
     <h1 className="text-2xl font-black sm:text-3xl">Meus produtos e vendas</h1>
     <p className="mt-3 text-sm text-muted-foreground">Você recebe pelo seu Game Pass e repassa 10% do valor após as taxas do Roblox à loja.</p>
     <p role="status" className="mt-3 border-l-2 border-primary pl-3 text-sm text-primary">Vendas em Robux aguardam a conexão e validação com Roblox.</p>
+    <SellerTutorial />
     <div className="mt-8 grid gap-10 lg:grid-cols-2">
       <form onSubmit={create} className="space-y-4">
         <h2 className="text-xl font-bold">Novo produto</h2>

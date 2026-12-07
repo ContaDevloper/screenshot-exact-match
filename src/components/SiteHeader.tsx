@@ -28,7 +28,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border py-8 text-center text-sm text-muted-foreground">
-      © {new Date().getFullYear()} NRG LOJA — Criações para Roblox
+      © {new Date().getFullYear()} NRG LOJA — Criações para Roblox · <a href="https://discord.gg/98fm8eSQ8D" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Suporte no Discord</a>
     </footer>
   );
 }
