@@ -36,3 +36,13 @@ describe("Marketplace rules", () => {
     expect(robuxTestConfirmationPayload.safeParse({ roblox_user_id: -1, game_pass_id: "1793239396" }).success).toBe(false);
   });
 });
+import { sellerStats } from "@/components/SellerStats";
+describe("painel do vendedor", () => {
+  it("soma vendas e separa comissão de 10% pendente e repassada", () => {
+    const s = sellerStats([
+      { product_id: "a", price_robux: 1000, net_robux: 700, settlement_status: "pending", created_at: new Date().toISOString(), products: { name: "A" } },
+      { product_id: "a", price_robux: 1000, net_robux: 700, settlement_status: "confirmed", created_at: new Date().toISOString(), products: { name: "A" } },
+    ], [{ status: "approved", name: "A" }]);
+    expect([s.count, s.gross, s.net, s.commissionDue, s.commissionPaid, s.published]).toEqual([2, 2000, 1400, 70, 70, 1]);
+  });
+});

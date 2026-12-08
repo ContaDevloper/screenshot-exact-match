@@ -97,7 +97,7 @@
   transition: border-color 0.2s, box-shadow 0.2s;
   &:hover {
     border-color: color-mix(in oklab, var(--primary) 70%, transparent);
-    box-shadow: var(--shadow-glow);
+    box-shadow: 0 8px 24px -12px color-mix(in oklab, var(--primary) 40%, transparent);
   }
 }
 @utility field {
@@ -120,8 +120,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image: radial-gradient(circle at 15% 0%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 40%),
-      radial-gradient(circle at 90% 10%, color-mix(in oklab, var(--neon) 10%, transparent), transparent 40%);
+    background-image: radial-gradient(circle at 15% 0%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 40%),
+      radial-gradient(circle at 90% 10%, color-mix(in oklab, var(--neon) 5%, transparent), transparent 40%);
     background-attachment: fixed;
   }
   h1, h2, h3 {

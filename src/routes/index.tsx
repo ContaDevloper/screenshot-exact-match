@@ -29,22 +29,22 @@ function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <img src={hero} alt="" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover opacity-50" />
+        <img src={hero} alt="" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
-        <div className="relative mx-auto max-w-6xl px-4 py-32 md:py-44">
+        <div className="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
           <p className="font-display text-sm tracking-[0.3em] text-primary">ROBLOX DEV STORE</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight md:text-6xl">
-            <span className="text-energy">NRG LOJA</span> — Scripts Avançados e Jogos Completos para Roblox
+            Scripts Avançados e Jogos Completos para Roblox
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">Sistemas em Luau, mapas e interfaces prontos para colocar no seu jogo hoje.</p>
-          <Link to="/produtos" className="btn-energy mt-8 inline-block px-8 py-4">VER PRODUTOS</Link>
+          <div className="mt-8 flex flex-wrap gap-3"><Link to="/produtos" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">Ver produtos</Link><Link to="/vender" className="rounded-md border border-border px-6 py-3 font-semibold hover:bg-secondary">Vender na loja</Link><a href="https://discord.gg/98fm8eSQ8D" target="_blank" rel="noopener noreferrer" className="rounded-md px-6 py-3 font-semibold text-muted-foreground hover:text-foreground">Discord de suporte</a></div>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-3">
         {perks.map(({ icon: I, t, d }) => (
-          <div key={t} className="card-neon p-6">
-            <I className="h-8 w-8 text-neon" />
+          <div key={t} className="rounded-lg border border-border bg-card p-6">
+            <I className="h-8 w-8 text-primary" />
             <h3 className="mt-4 text-lg font-bold">{t}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{d}</p>
           </div>
@@ -57,7 +57,7 @@ function Home() {
           <Link to="/produtos" className="text-sm text-primary hover:underline">Ver tudo →</Link>
         </div>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((p) => <ProductCard key={p.id} p={p} />)}
+          {data.length ? data.map((p) => <ProductCard key={p.id} p={p} />) : <p className="text-muted-foreground">Novos produtos em breve.</p>}
         </div>
       </section>
     </>
