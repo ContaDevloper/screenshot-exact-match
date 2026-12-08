@@ -1,34 +1,63 @@
 import { Link } from "@tanstack/react-router";
-import { Zap } from "lucide-react";
+import { LayoutDashboard, MessageCircle, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { BrandLogo } from "@/components/BrandMark";
+
+const navLink = "rounded-md px-2.5 py-1.5 transition-colors hover:text-foreground";
 
 export function SiteHeader() {
   const { user, isAdmin } = useAuth();
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-black tracking-wider">
-          <Zap className="h-5 w-5 text-primary" /> <span className="text-energy">NRG</span> LOJA
-        </Link>
-        <nav className="flex flex-wrap items-center gap-3 text-sm font-medium text-muted-foreground">
-          <Link to="/produtos" className="hover:text-foreground" activeProps={{ className: "text-foreground" }}>Produtos</Link>
-          <Link to="/vender" className="hover:text-foreground">Vender</Link>
-          {isAdmin && <Link to="/admin" className="hover:text-foreground">Admin</Link>}
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+      <div className="hidden border-b border-border/70 bg-card/60 md:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 text-[11px] text-muted-foreground">
+          <p className="flex items-center gap-2">
+            <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+            Arquivo liberado só após confirmação do pagamento · produtos revisados pela NRG
+          </p>
+          <a
+            href="https://discord.gg/98fm8eSQ8D"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> Suporte no Discord
+          </a>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+        <BrandLogo />
+        <nav className="flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground">
+          <Link to="/produtos" className={navLink} activeProps={{ className: "text-foreground" }}>
+            Produtos
+          </Link>
+          <Link
+            to="/como-funciona"
+            className={navLink}
+            activeProps={{ className: "text-foreground" }}
+          >
+            Como funciona
+          </Link>
+          <Link to="/vender" className={navLink} activeProps={{ className: "text-foreground" }}>
+            Vender
+          </Link>
+          {isAdmin && (
+            <Link to="/admin" className={navLink} activeProps={{ className: "text-foreground" }}>
+              Admin
+            </Link>
+          )}
+          <span className="mx-1 hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
           {user ? (
-            <Link to="/conta" className="hover:text-foreground">Minha conta</Link>
+            <Link to="/conta" className="btn-outline px-3.5 py-2 text-xs">
+              <LayoutDashboard className="h-3.5 w-3.5" /> Minha conta
+            </Link>
           ) : (
-            <Link to="/entrar" className="btn-energy px-4 py-2 text-xs">Entrar</Link>
+            <Link to="/entrar" className="btn-energy px-4 py-2 text-xs">
+              Entrar
+            </Link>
           )}
         </nav>
       </div>
     </header>
-  );
-}
-
-export function SiteFooter() {
-  return (
-    <footer className="mt-24 border-t border-border py-8 text-center text-sm text-muted-foreground">
-      © {new Date().getFullYear()} NRG LOJA — Criações para Roblox · <a href="https://discord.gg/98fm8eSQ8D" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Suporte no Discord</a>
-    </footer>
   );
 }
