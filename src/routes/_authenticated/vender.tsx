@@ -52,7 +52,7 @@ function Seller() {
     if (file.size > 50 * 1024 * 1024) { toast.error("O arquivo deve ter até 50 MB."); return; }
     setBusy(true);
     try {
-      const signed = await prepare({ data: { id, name: file.name } });
+      const signed = await prepare({ data: { id, name: file.name, size: file.size } });
       const { error } = await supabase.storage.from("product-files").uploadToSignedUrl(signed.path, signed.token, file);
       if (error) throw new Error("Falha no envio. Tente novamente.");
       await refresh(); toast.success("Arquivo enviado com acesso privado.");

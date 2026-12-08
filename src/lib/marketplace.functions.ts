@@ -4,6 +4,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canDownloadRobux, requirePurchaseConnection } from "./marketplace";
 import { isRobuxTestProduct } from "./robux-test";
 
+export const MAX_SELLER_FILE_BYTES = 100 * 1024 * 1024;
+
 const listingSchema = z.object({
   name: z.string().trim().min(3).max(120), category: z.enum(["Jogo", "Script", "Mapa", "Interface"]),
   description: z.string().trim().min(10).max(10000), price_robux: z.number().int().positive().max(100000000),
@@ -19,7 +21,7 @@ export const saveSellerListing = createServerFn({ method: "POST" }).middleware([
   });
 
 export const prepareSellerUpload = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), name: z.string().max(200).regex(/\.(rbxl|rbxm|rbxmx|zip)$/i) }).parse(d))
+  .inputValidator((d) => z.object({ id: z.string().uuid(), name: z.string().max(200).regex(/\.(rbxl|rbxm|rbxmx|zip)$/i), size: z.number().int().positive().max(MAX_SELLER_FILE_BYTES) }).parse(d))
   .handler(async ({ data, context }) => {
     const { data: listing } = await context.supabase.from("seller_listings").select("id,seller_id,status").eq("id", data.id).maybeSingle();
     if (!listing || listing.seller_id !== context.userId || listing.status !== "draft") throw new Error("Acesso negado");
@@ -42,7 +44,14 @@ export const submitSellerListing = createServerFn({ method: "POST" }).middleware
     const filename = listing.file_path.split("/").pop();
     if (!filename) throw new Error("Arquivo inválido.");
     const { data: objects, error: fileError } = await supabaseAdmin.storage.from("product-files").list(folder, { search: filename });
-    if (fileError || !objects?.some((f) => f.name === filename)) throw new Error("O envio do arquivo ainda não terminou.");
+    const uploaded = objects?.find((f) => f.name === filename);
+    if (fileError || !uploaded) throw new Error("O envio do arquivo ainda não terminou.");
+    const size = Number((uploaded.metadata as { size?: unknown } | null)?.size ?? NaN);
+    if (!Number.isFinite(size) || size > MAX_SELLER_FILE_BYTES) {
+      await supabaseAdmin.storage.from("product-files").remove([listing.file_path]);
+      await supabaseAdmin.from("seller_listings").update({ file_path: null }).eq("id", listing.id).eq("status", "draft");
+      throw new Error("Arquivo maior que 100 MB. Envie um arquivo menor.");
+    }
     const { error } = await supabaseAdmin.from("seller_listings").update({ status: "pending" }).eq("id", data.id).eq("seller_id", context.userId).eq("status", "draft");
     if (error) throw new Error("Não foi possível enviar para revisão.");
     return { ok: true };
