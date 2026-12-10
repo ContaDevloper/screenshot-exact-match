@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; orders are only marked paid after re-fetching the payment from Mercado Pago (webhook and polling share syncPayment), so client or webhook bodies are never trusted.
+- Payments are Robux-only (Game Pass) and the Pix/Mercado Pago checkout was removed (server functions, webhook route and checkout page deleted). The legacy `orders` table still exists in the database but nothing in the app reads or writes it; a money checkout must not come back without server-side payment verification.
 - Product files live in the private `product-files` bucket and are delivered only via short-lived signed URLs for paid orders; public buckets are blocked in this workspace, so product images are URLs or bundled assets.
 - Third-party submissions use seller_listings, published products, and a separate robux_sales ledger to preserve legacy Pix orders; writes and signed uploads are authenticated server functions, with admin-only publication and settlement confirmation.
 - Public Roblox purchase creation remains fail-closed; only the inactive Flying Wood fixture can be purchased by its verified admin owner through the Tree Incremental server script, which checks a pending order before prompting and confirms ownership after purchase. No client-supplied identity, screenshot, or claimed payment may grant entitlement.
@@ -38,3 +38,4 @@ use the editor.
 - Roblox identity linking uses authenticated PIN issuance and a shared-secret-protected TanStack public endpoint; database functions atomically claim PINs and sync profiles with roblox_identities to prevent replay and duplicate ownership. Profiles are owner-read-only; browsers cannot self-verify or choose codes.
 - Verification uses private per-user Realtime doorbells and a read-back on reconnect, focus and periodic fallback; notifications contain no PIN or identity data. Game scripts must derive identity from the server Player and use Roblox Secrets Store, never client credentials.
 - Promoter attribution and manual settlements use a row-locked, admin-authorized database RPC on paid robux_sales; the generated promoter commission stays separate from seller settlements so attribution cannot confirm payment or overwrite the store ledger.
+- The promoter's 10% of net is deducted from the seller's share (`sellerTakeHomeFor`), not from the NRG commission: an indicated sale leaves the seller 80% of net and the seller-facing panels must always show it.

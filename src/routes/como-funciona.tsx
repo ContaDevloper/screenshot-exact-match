@@ -73,6 +73,10 @@ const faq = [
     a: "O vendedor recebe direto pelo Game Pass. A comissão de 10% é repassada à NRG depois de cada venda, com referência registrada no painel do vendedor e conferida pela equipe.",
   },
   {
+    q: "E quando a venda vem de um divulgador?",
+    a: "Vendas indicadas por um divulgador parceiro descontam mais 10% do líquido, que fica com ele. Nesses casos o vendedor recebe 80% do líquido: a comissão da NRG continua em 10% e as taxas do Roblox não mudam.",
+  },
+  {
     q: "Meus arquivos ficam públicos?",
     a: "Não. Os arquivos ficam em armazenamento privado e são entregues por links assinados, de curta duração, apenas para pedidos pagos.",
   },
@@ -171,6 +175,10 @@ function ComoFunciona() {
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Valores ilustrativos. As taxas do Roblox são definidas pela própria plataforma e podem
               mudar.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Numa venda indicada por divulgador, 10% do líquido (70 Robux neste exemplo) vão para o
+              divulgador e você recebe 560 Robux.
             </p>
           </div>
         </div>

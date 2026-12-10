@@ -3,6 +3,11 @@ export function commissionFor(netRobux: number) {
   return netRobux / 10;
 }
 
+export function sellerTakeHomeFor(netRobux: number, promoted = false) {
+  const nrg = commissionFor(netRobux);
+  return netRobux - nrg - (promoted ? nrg : 0);
+}
+
 export function canDownloadRobux(sale: { buyer_id: string; status: string; paid_at: string | null } | null, userId: string) {
   return sale !== null && sale.buyer_id === userId && sale.status === "paid" && sale.paid_at !== null;
 }

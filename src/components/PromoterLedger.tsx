@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { formatRobux } from "@/lib/marketplace";
+import { formatRobux, sellerTakeHomeFor } from "@/lib/marketplace";
 import { PROMOTER_GROUP_URL } from "@/lib/promoters";
 import { getPromoterSales, managePromoterSale } from "@/lib/promoters.functions";
 
@@ -32,7 +32,7 @@ export function PromoterLedger() {
   return <section className="mx-auto max-w-6xl border-t border-border px-4 py-8" aria-labelledby="promoter-title">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h2 id="promoter-title" className="text-xl font-bold">Divulgação · Loja da capivara</h2>
-        <p className="mt-2 text-sm text-muted-foreground">10% do líquido após taxas do Roblox, além dos 10% da NRG. Somente vendas indicadas por esse grupo.</p>
+        <p className="mt-2 text-sm text-muted-foreground">10% do líquido após taxas do Roblox, descontados da parte do vendedor, além dos 10% da NRG. Somente vendas indicadas por esse grupo.</p>
         <p className="mt-1 text-sm text-muted-foreground">Repasse manual fora do site. O link do grupo não transfere Robux.</p>
       </div>
       <Button asChild variant="outline"><a href={PROMOTER_GROUP_URL} target="_blank" rel="noopener noreferrer"><ExternalLink />Abrir grupo</a></Button>
@@ -47,10 +47,11 @@ export function PromoterLedger() {
           <div className="min-w-0">
             <h3 className="break-words font-semibold">{sale.products?.name ?? "Produto"}</h3>
             <p className="mt-1 break-all text-xs text-muted-foreground">Pedido {sale.id} · {new Date(sale.created_at).toLocaleDateString("pt-BR")}</p>
-            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-5">
               <div><dt className="text-muted-foreground">Venda</dt><dd>{formatRobux(sale.price_robux)}</dd></div>
               <div><dt className="text-muted-foreground">Líquido</dt><dd>{formatRobux(sale.net_robux ?? 0)}</dd></div>
               <div><dt className="text-muted-foreground">NRG</dt><dd>{formatRobux(sale.commission_robux ?? 0)}</dd></div>
+              <div><dt className="text-muted-foreground">Vendedor</dt><dd>{formatRobux(sellerTakeHomeFor(sale.net_robux ?? 0, sale.promoter_group_id !== null))}</dd></div>
               <div><dt className="text-muted-foreground">Grupo</dt><dd className="font-semibold text-primary">{sale.promoter_group_id ? formatRobux(sale.promoter_commission_robux ?? 0) : "Sem indicação"}</dd></div>
             </dl>
           </div>

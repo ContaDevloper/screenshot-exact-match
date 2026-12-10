@@ -2,8 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Download, LogOut, Package, ShieldCheck, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { formatPrice } from "@/lib/catalog";
-import { useDownload } from "@/hooks/useDownload";
 import { privatePageHead } from "@/lib/page-head";
 import { useServerFn } from "@tanstack/react-start";
 import { getRobuxDownload } from "@/lib/marketplace.functions";
@@ -44,7 +42,6 @@ function StatusChip({ status }: { status: string }) {
 
 function Conta() {
   const navigate = useNavigate();
-  const { run, busy } = useDownload();
   const robuxDownload = useServerFn(getRobuxDownload);
   const [robuxBusy, setRobuxBusy] = useState(false);
   const { data: robuxOrders = [], error: robuxError } = useQuery({
@@ -72,25 +69,9 @@ function Conta() {
       setRobuxBusy(false);
     }
   };
-  const { data = [] } = useQuery({
-    queryKey: ["my-orders"],
-    queryFn: async () => {
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) throw new Error("Entre novamente.");
-      const { data, error } = await supabase
-        .from("orders")
-        .select("*, products(name,slug)")
-        .eq("user_id", u.user.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
-    },
-  });
 
-  const available =
-    robuxOrders.filter((o) => o.status === "paid").length +
-    data.filter((o) => o.status === "paid").length;
-  const total = robuxOrders.length + data.length;
+  const available = robuxOrders.filter((o) => o.status === "paid").length;
+  const total = robuxOrders.length;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
@@ -133,7 +114,7 @@ function Conta() {
 
       <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-        Vendas em Robux aguardam a conexão com Roblox. Compras Pix anteriores continuam disponíveis.
+        O pagamento é sempre em Robux, direto pelo Game Pass do produto na sua conta Roblox.
       </p>
       {robuxError && (
         <p role="alert" className="mt-4 text-destructive">
@@ -141,9 +122,19 @@ function Conta() {
         </p>
       )}
 
-      {robuxOrders.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-lg font-bold">Compras em Robux</h2>
+      <section className="mt-8">
+        <h2 className="text-lg font-bold">Compras em Robux</h2>
+        {total === 0 ? (
+          <div className="mt-4 rounded-xl border border-dashed border-border bg-card/40 p-10 text-center">
+            <p className="font-display text-lg font-bold">Nenhuma compra ainda</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Explore o catálogo e encontre o sistema do seu próximo jogo.
+            </p>
+            <Link to="/produtos" className="btn-energy mt-5 px-5 py-2.5 text-sm">
+              Ver produtos
+            </Link>
+          </div>
+        ) : (
           <div className="mt-4 space-y-3">
             {robuxOrders.map((o) => (
               <article
@@ -167,58 +158,6 @@ function Conta() {
                   </Button>
                 )}
               </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">Histórico de compras</h2>
-        {total === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-border bg-card/40 p-10 text-center">
-            <p className="font-display text-lg font-bold">Nenhuma compra ainda</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Explore o catálogo e encontre o sistema do seu próximo jogo.
-            </p>
-            <Link to="/produtos" className="btn-energy mt-5 px-5 py-2.5 text-sm">
-              Ver produtos
-            </Link>
-          </div>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {data.map((o) => (
-              <div
-                key={o.id}
-                className="card-neon flex flex-wrap items-center justify-between gap-4 p-4"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-bold">{o.products?.name}</p>
-                    <StatusChip status={o.status} />
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {new Date(o.created_at).toLocaleDateString("pt-BR")} ·{" "}
-                    {formatPrice(o.amount_cents)}
-                  </p>
-                </div>
-                {o.status === "paid" ? (
-                  <button
-                    onClick={() => run(o.id)}
-                    disabled={busy}
-                    className="btn-energy inline-flex items-center gap-2 px-4 py-2 text-sm"
-                  >
-                    <Download className="h-4 w-4" /> Baixar
-                  </button>
-                ) : o.status === "pending" ? (
-                  <Link
-                    to="/checkout/$id"
-                    params={{ id: o.id }}
-                    className="btn-outline px-4 py-2 text-sm"
-                  >
-                    Ver Pix
-                  </Link>
-                ) : null}
-              </div>
             ))}
           </div>
         )}
