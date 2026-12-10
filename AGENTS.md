@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; orders are only marked paid after re-fetching the payment from Mercado Pago (webhook and polling share syncPayment), so client or webhook bodies are never trusted.
+- Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; orders are only marked paid after re-fetching the payment from Mercado Pago (webhook and polling share syncPayment), so client or webhook bodies are never trusted. The polling path is bound to the buyer: getOrder filters by user_id and the payment's external_reference must equal that order, so a signed-in user can only sync their own order.
 - Product files live in the private `product-files` bucket and are delivered only via short-lived signed URLs for paid orders; public buckets are blocked in this workspace, so product images are URLs or bundled assets.
 - Third-party submissions use seller_listings, published products, and a separate robux_sales ledger to preserve legacy Pix orders; writes and signed uploads are authenticated server functions, with admin-only publication and settlement confirmation.
 - Public Roblox purchase creation remains fail-closed; only the inactive Flying Wood fixture can be purchased by its verified admin owner through the Tree Incremental server script, which checks a pending order before prompting and confirms ownership after purchase. No client-supplied identity, screenshot, or claimed payment may grant entitlement.

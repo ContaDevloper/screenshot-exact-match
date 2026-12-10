@@ -50,17 +50,22 @@ export const getOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
+    // Só o dono do pedido (e o admin) consegue lê-lo, e a sincronização abaixo
+    // fica amarrada a esse mesmo pedido: o pagamento devolvido pelo Mercado Pago
+    // precisa ter external_reference igual a este pedido. Nenhum valor vindo do
+    // cliente decide o status — quem decide é a resposta da API do Mercado Pago.
     const { data: order } = await context.supabase
-      .from("orders").select("*, products(name,slug,cover_url)").eq("id", data.id).maybeSingle();
+      .from("orders").select("*, products(name,slug,cover_url)")
+      .eq("id", data.id).eq("user_id", context.userId).maybeSingle();
     if (!order) throw new Error("Pedido não encontrado");
     if (order.status === "pending" && order.mp_payment_id) {
-      const status = await syncPayment(order.mp_payment_id);
+      const status = await syncPayment(order.mp_payment_id, order.id);
       if (status) order.status = status;
     }
     return order;
   });
 
-export async function syncPayment(paymentId: string): Promise<string | null> {
+export async function syncPayment(paymentId: string, expectedOrderId?: string): Promise<string | null> {
   const token = process.env["MERCADOPAGO_ACCESS_TOKEN"];
   if (!token) return null;
   const res = await fetch(`${MP}/${encodeURIComponent(paymentId)}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -69,6 +74,8 @@ export async function syncPayment(paymentId: string): Promise<string | null> {
   const map: Record<string, string> = { approved: "paid", rejected: "failed", cancelled: "failed", expired: "failed" };
   const status = map[pay.status];
   if (!status || !pay.external_reference) return null;
+  // Chamada pelo comprador: o pagamento tem de pertencer ao pedido que ele abriu.
+  if (expectedOrderId && pay.external_reference !== expectedOrderId) return null;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   await supabaseAdmin.from("orders")
     .update({ status, paid_at: status === "paid" ? new Date().toISOString() : null })
