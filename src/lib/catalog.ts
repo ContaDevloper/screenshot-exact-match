@@ -18,10 +18,6 @@ export function coverOf(p: Pick<Product, "slug" | "cover_url">) {
   return p.cover_url || local[p.slug] || hero;
 }
 
-export function formatPrice(cents: number) {
-  return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
-
 export const CATEGORIES = ["Jogo", "Script", "Mapa", "Interface"] as const;
 
 export function productPrice(p: Pick<Product, "price_robux">) {
