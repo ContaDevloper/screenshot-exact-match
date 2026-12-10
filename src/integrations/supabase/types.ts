@@ -231,6 +231,10 @@ export type Database = {
           paid_at: string | null
           price_robux: number
           product_id: string
+          promoter_commission_robux: number | null
+          promoter_group_id: string | null
+          promoter_settled_at: string | null
+          promoter_settlement_reference: string | null
           roblox_user_id: string
           seller_id: string
           settlement_reference: string | null
@@ -248,6 +252,10 @@ export type Database = {
           paid_at?: string | null
           price_robux: number
           product_id: string
+          promoter_commission_robux?: never
+          promoter_group_id?: string | null
+          promoter_settled_at?: string | null
+          promoter_settlement_reference?: string | null
           roblox_user_id: string
           seller_id: string
           settlement_reference?: string | null
@@ -264,6 +272,10 @@ export type Database = {
           paid_at?: string | null
           price_robux?: number
           product_id?: string
+          promoter_commission_robux?: never
+          promoter_group_id?: string | null
+          promoter_settled_at?: string | null
+          promoter_settlement_reference?: string | null
           roblox_user_id?: string
           seller_id?: string
           settlement_reference?: string | null
@@ -391,6 +403,10 @@ export type Database = {
           paid_at: string | null
           price_robux: number
           product_id: string
+          promoter_commission_robux: number | null
+          promoter_group_id: string | null
+          promoter_settled_at: string | null
+          promoter_settlement_reference: string | null
           roblox_user_id: string
           seller_id: string
           settlement_reference: string | null
@@ -428,6 +444,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      manage_promoter_sale: {
+        Args: { _action: string; _reference?: string; _sale_id: string }
+        Returns: undefined
       }
     }
     Enums: {

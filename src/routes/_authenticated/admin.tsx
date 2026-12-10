@@ -6,10 +6,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { CATEGORIES, productPrice, type Product } from "@/lib/catalog";
 import { SellerReview } from "@/components/SellerReview";
+import { PromoterLedger } from "@/components/PromoterLedger";
 import { privatePageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => privatePageHead("Admin — NRG LOJA", "Revise produtos de vendedores e acompanhe comissões na NRG LOJA."),
+  head: () => privatePageHead("Admin — NRG LOJA", "Revise produtos e acompanhe comissões de vendedores e repasses de divulgação na NRG LOJA."),
   component: Admin,
 });
 
@@ -114,6 +115,7 @@ function Admin() {
       </div>
     </div>
     <SellerReview />
+    <PromoterLedger />
     </>
   );
 }
