@@ -9,7 +9,7 @@ export const sellerSalesQuery = queryOptions({
     const result = await supabase
       .from("robux_sales")
       .select(
-        "id,product_id,price_robux,net_robux,settlement_status,settlement_reference,created_at,products(name)",
+        "id,product_id,price_robux,net_robux,settlement_status,settlement_reference,promoter_group_id,created_at,products(name)",
       )
       .eq("seller_id", auth.user.id)
       .eq("status", "paid")

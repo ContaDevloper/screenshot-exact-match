@@ -31,6 +31,7 @@ export function SellerRecentSales() {
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {new Date(s.created_at).toLocaleDateString("pt-BR")} · comissão{" "}
                   {s.net_robux === null ? "a calcular" : formatRobux(commissionFor(s.net_robux))}
+                  {s.promoter_group_id ? " · venda indicada (10% do divulgador)" : ""}
                 </p>
               </div>
               <p className="font-display text-sm font-bold text-primary">

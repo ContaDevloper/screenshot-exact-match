@@ -18,7 +18,10 @@ export function SellerWithdrawals() {
   const commissionPaid = data
     .filter((x) => x.net_robux !== null && x.settlement_status === "confirmed")
     .reduce((s, x) => s + commissionFor(x.net_robux ?? 0), 0);
-  const takeHome = net - commissionDue - commissionPaid;
+  const promoterShare = data
+    .filter((x) => x.net_robux !== null && x.promoter_group_id)
+    .reduce((s, x) => s + commissionFor(x.net_robux ?? 0), 0);
+  const takeHome = net - commissionDue - commissionPaid - promoterShare;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
@@ -50,6 +53,12 @@ export function SellerWithdrawals() {
             <p className="mt-1 text-xs text-muted-foreground">conferidos pela equipe</p>
           </div>
         </div>
+
+        <p className="mt-3 text-xs text-muted-foreground">
+          {promoterShare > 0
+            ? `Vendas indicadas por divulgador descontam mais 10% do líquido: ${formatRobux(promoterShare)} no total.`
+            : "Vendas indicadas por divulgador descontam mais 10% do líquido, além dos 10% da NRG."}
+        </p>
 
         <h3 className="mt-8 text-lg font-bold">Movimentações de repasse</h3>
         {data.length === 0 ? (
@@ -95,6 +104,16 @@ export function SellerWithdrawals() {
                     {s.net_robux === null ? "a calcular" : formatRobux(commissionFor(s.net_robux))}
                   </strong>
                 </p>
+                {s.promoter_group_id && (
+                  <p className="mt-1 text-sm">
+                    Divulgação (venda indicada):{" "}
+                    <strong className="text-primary">
+                      {s.net_robux === null
+                        ? "a calcular"
+                        : formatRobux(commissionFor(s.net_robux))}
+                    </strong>
+                  </p>
+                )}
                 {s.settlement_reference && (
                   <p className="mt-1 break-all text-xs text-muted-foreground">
                     Referência: {s.settlement_reference}

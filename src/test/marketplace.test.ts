@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canDownloadRobux, commissionFor, requirePurchaseConnection } from "@/lib/marketplace";
+import { canDownloadRobux, commissionFor, requirePurchaseConnection, sellerTakeHomeFor } from "@/lib/marketplace";
 import { isRobuxTestProduct, ROBUX_TEST_GAME_PASS_ID, ROBUX_TEST_PRICE, robuxTestConfirmationPayload } from "@/lib/robux-test";
 
 describe("Marketplace rules", () => {
@@ -7,6 +7,11 @@ describe("Marketplace rules", () => {
     expect(commissionFor(700)).toBe(70);
     expect(commissionFor(701)).toBe(70.1);
     expect(() => commissionFor(-1)).toThrow();
+  });
+  it("desconta o 10% do divulgador da parte do vendedor em vendas indicadas", () => {
+    expect(sellerTakeHomeFor(700)).toBe(630);
+    expect(sellerTakeHomeFor(700, true)).toBe(560);
+    expect(() => sellerTakeHomeFor(-1)).toThrow();
   });
   it("blocks download until payment has been confirmed", () => {
     expect(canDownloadRobux({ buyer_id: "buyer", status: "pending", paid_at: null }, "buyer")).toBe(false);
