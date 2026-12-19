@@ -48,7 +48,7 @@ const sellerGuarantees = [
   "Seu arquivo fica privado: só quem pagou recebe o link de download.",
   "Você mantém o produto no seu jogo e recebe pelo seu próprio Game Pass.",
   "Cada venda, comissão e repasse fica registrado no seu painel.",
-  "Comissão única de 10% sobre a receita após as taxas do Roblox.",
+  "Comissão da NRG de 10% sobre o líquido; vendas indicadas pela Loja da capivara têm mais 10% para o grupo.",
 ];
 
 const faq = [
@@ -67,6 +67,14 @@ const faq = [
   {
     q: "O que é a comissão de 10%?",
     a: "É a taxa da NRG para manter o catálogo, a revisão dos produtos e o suporte. Ela incide sobre o valor que sobra depois das taxas do Roblox — nunca sobre o preço cheio.",
+  },
+  {
+    q: "O Roblox também cobra uma taxa?",
+    a: "Sim. Na venda padrão de Game Pass, o Roblox fica com 30% e o criador recebe 70%, antes das comissões da NRG e de divulgação. Por exemplo, 1.000 Robux pagos rendem 700 após essa taxa. As regras podem mudar; usamos o líquido confirmado de cada venda.",
+  },
+  {
+    q: "Quem faz o repasse à Loja da capivara?",
+    a: "O dono da NRG faz o repasse manual ao grupo nas vendas identificadas como vindas da divulgação deles. São 10% do líquido, além dos 10% da NRG. O site calcula e registra o acerto, mas não transfere Robux automaticamente.",
   },
   {
     q: "Como funciona o repasse do vendedor?",
@@ -132,6 +140,11 @@ function ComoFunciona() {
               A comissão da NRG incide sobre a receita que sobra depois das taxas do Roblox.
               Publicar é gratuito e você só paga quando vende.
             </p>
+            <p className="mt-3 text-muted-foreground">
+              Na venda padrão de Game Pass, o Roblox fica com 30% e o criador recebe 70%,
+              antes das comissões. Vendas indicadas pela Loja da capivara têm mais 10% do líquido
+              para o grupo, com repasse manual feito pelo dono da NRG.
+            </p>
             <ul className="mt-6 space-y-3 text-sm">
               {[
                 "Sem mensalidade e sem taxa para publicar.",
@@ -156,6 +169,10 @@ function ComoFunciona() {
                 <dd className="font-display text-base font-bold">1.000 Robux</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
+                <dt className="text-muted-foreground">Taxa do Roblox (30% no exemplo)</dt>
+                <dd className="font-display text-base font-bold">300 Robux</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
                 <dt className="text-muted-foreground">Após as taxas do Roblox</dt>
                 <dd className="font-display text-base font-bold">700 Robux</dd>
               </div>
@@ -164,14 +181,16 @@ function ComoFunciona() {
                 <dd className="font-display text-base font-bold text-primary">70 Robux</dd>
               </div>
               <div className="flex items-center justify-between gap-4 border-t border-border pt-3">
-                <dt className="font-semibold">Você recebe</dt>
+                <dt className="font-semibold">Você fica com (sem divulgação)</dt>
                 <dd className="font-display text-xl font-extrabold text-primary">630 Robux</dd>
               </div>
             </dl>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Valores ilustrativos. As taxas do Roblox são definidas pela própria plataforma e podem
-              mudar.
+              mudar. Com indicação da Loja da capivara, são mais 70 Robux para o grupo neste exemplo,
+              restando 560 Robux para o vendedor. As comissões usam o líquido confirmado.
             </p>
+            <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-primary underline">Consultar a taxa na documentação do Roblox</a>
           </div>
         </div>
       </section>

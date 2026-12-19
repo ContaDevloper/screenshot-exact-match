@@ -33,7 +33,8 @@ export function PromoterLedger() {
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h2 id="promoter-title" className="text-xl font-bold">Divulgação · Loja da capivara</h2>
         <p className="mt-2 text-sm text-muted-foreground">10% do líquido após taxas do Roblox, além dos 10% da NRG. Somente vendas indicadas por esse grupo.</p>
-        <p className="mt-1 text-sm text-muted-foreground">Repasse manual fora do site. O link do grupo não transfere Robux.</p>
+        <p className="mt-1 text-sm text-muted-foreground">O dono da NRG faz o repasse manual ao grupo, fora do site. Salvar o registro ou abrir o link do grupo não transfere Robux.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Na venda padrão de Game Pass, o Roblox fica com 30%. Exemplo: 1.000 pagos → 700 líquidos → 70 para o grupo e 70 para a NRG. O cálculo usa o líquido confirmado; as regras do Roblox podem mudar.</p>
       </div>
       <Button asChild variant="outline"><a href={PROMOTER_GROUP_URL} target="_blank" rel="noopener noreferrer"><ExternalLink />Abrir grupo</a></Button>
     </div>

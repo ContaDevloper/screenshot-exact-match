@@ -51,6 +51,13 @@ export function SellerTutorial() {
           </li>
         ))}
       </ol>
+      <div className="mt-5 rounded-lg border border-border bg-background/60 p-4 text-sm leading-relaxed">
+        <h3 className="font-semibold">Taxa do Roblox e comissões</h3>
+        <p className="mt-2 text-muted-foreground">Na venda padrão de Game Pass, o Roblox fica com 30% e o criador recebe 70%, antes das comissões da loja. Exemplo: 1.000 Robux pagos → 700 Robux após a taxa → 70 Robux para a NRG → 630 Robux para o vendedor, sem divulgação.</p>
+        <p className="mt-2 text-muted-foreground">Se a venda veio da Loja da capivara, há mais 10% do líquido para o grupo: nesse exemplo, 70 Robux, restando 560 para o vendedor. O dono da NRG faz o repasse manual ao grupo; o site apenas registra o acerto.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Exemplo ilustrativo. As regras do Roblox podem mudar; as comissões usam o líquido confirmado da venda, não uma estimativa.</p>
+        <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-primary underline">Consultar a taxa na documentação do Roblox</a>
+      </div>
       <a
         href={DISCORD_URL}
         target="_blank"
