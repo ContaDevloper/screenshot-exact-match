@@ -8,3 +8,6 @@
 - [ ] Roblox purchase connection — blocked by external purchase/delivery validation and verification of permitted external-file use; keep real public purchases disabled.
 # Divulgação
 - [x] Configurar identificação manual de vendas indicadas, 10% do líquido para o grupo e registro separado de repasse. Verificado no painel com venda fictícia de 700 líquidos: 70 para o grupo e 70 para a NRG; indicação, remoção, registro e releitura após recarregar. Registros de teste removidos.
+
+# Pagamento somente em Robux
+- [ ] Remover Mercado Pago/Pix, mostrar somente compras em Robux e verificar que os downloads continuam protegidos; preservar registros históricos sem reutilizá-los.

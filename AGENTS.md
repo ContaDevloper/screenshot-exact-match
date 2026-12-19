@@ -29,9 +29,9 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Pix payments go through Mercado Pago from server functions in src/lib/shop.functions.ts; only the signature-verified webhook may change payment status, through src/lib/mercadopago.server.ts after re-fetching the payment from Mercado Pago, while checkout polling is read-only.
+- Payments are Robux-only via marketplace.functions.ts and the verified game-server flow; no Mercado Pago/Pix runtime code. Legacy checkout URLs redirect to the account, and historical orders remain stored but are not used by the app.
 - Product files live in the private `product-files` bucket and are delivered only via short-lived signed URLs for paid orders; public buckets are blocked in this workspace, so product images are URLs or bundled assets.
-- Third-party submissions use seller_listings, published products, and a separate robux_sales ledger to preserve legacy Pix orders; writes and signed uploads are authenticated server functions, with admin-only publication and settlement confirmation.
+- Third-party submissions use seller_listings, published products, and the robux_sales ledger; writes and signed uploads are authenticated server functions, with admin-only publication and settlement confirmation.
 - Public Roblox purchase creation remains fail-closed; only the inactive Flying Wood fixture can be purchased by its verified admin owner through the Tree Incremental server script, which checks a pending order before prompting and confirms ownership after purchase. No client-supplied identity, screenshot, or claimed payment may grant entitlement.
 - Roblox Studio server scripts and the non-executable test model live in roblox/; they derive identity from the server Player and keep shared credentials in Roblox Secrets Store.
 - Shared private-page metadata is generated through page-head.ts so each protected content route has its own complete title and social description.

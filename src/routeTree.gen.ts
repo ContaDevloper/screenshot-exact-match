@@ -22,7 +22,6 @@ import { Route as AuthenticatedCheckoutIdRouteImport } from './routes/_authentic
 import { Route as AuthenticatedRobuxIdRouteImport } from './routes/_authenticated/robux.$id'
 import { Route as ApiPublicCheckRobuxTestOrderRouteImport } from './routes/api/public/check-robux-test-order'
 import { Route as ApiPublicConfirmRobuxTestOrderRouteImport } from './routes/api/public/confirm-robux-test-order'
-import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 import { Route as ApiPublicVerifyRobloxPinRouteImport } from './routes/api/public/verify-roblox-pin'
 
 const IndexRoute = IndexRouteImport.update({
@@ -91,12 +90,6 @@ const ApiPublicConfirmRobuxTestOrderRoute =
     path: '/api/public/confirm-robux-test-order',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicMercadopagoWebhookRoute =
-  ApiPublicMercadopagoWebhookRouteImport.update({
-    id: '/api/public/mercadopago-webhook',
-    path: '/api/public/mercadopago-webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiPublicVerifyRobloxPinRoute =
   ApiPublicVerifyRobloxPinRouteImport.update({
     id: '/api/public/verify-roblox-pin',
@@ -117,7 +110,6 @@ export interface FileRoutesByFullPath {
   '/robux/$id': typeof AuthenticatedRobuxIdRoute
   '/api/public/check-robux-test-order': typeof ApiPublicCheckRobuxTestOrderRoute
   '/api/public/confirm-robux-test-order': typeof ApiPublicConfirmRobuxTestOrderRoute
-  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/verify-roblox-pin': typeof ApiPublicVerifyRobloxPinRoute
 }
 export interface FileRoutesByTo {
@@ -133,7 +125,6 @@ export interface FileRoutesByTo {
   '/robux/$id': typeof AuthenticatedRobuxIdRoute
   '/api/public/check-robux-test-order': typeof ApiPublicCheckRobuxTestOrderRoute
   '/api/public/confirm-robux-test-order': typeof ApiPublicConfirmRobuxTestOrderRoute
-  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/verify-roblox-pin': typeof ApiPublicVerifyRobloxPinRoute
 }
 export interface FileRoutesById {
@@ -151,7 +142,6 @@ export interface FileRoutesById {
   '/_authenticated/robux/$id': typeof AuthenticatedRobuxIdRoute
   '/api/public/check-robux-test-order': typeof ApiPublicCheckRobuxTestOrderRoute
   '/api/public/confirm-robux-test-order': typeof ApiPublicConfirmRobuxTestOrderRoute
-  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/verify-roblox-pin': typeof ApiPublicVerifyRobloxPinRoute
 }
 export interface FileRouteTypes {
@@ -169,7 +159,6 @@ export interface FileRouteTypes {
     | '/robux/$id'
     | '/api/public/check-robux-test-order'
     | '/api/public/confirm-robux-test-order'
-    | '/api/public/mercadopago-webhook'
     | '/api/public/verify-roblox-pin'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -185,7 +174,6 @@ export interface FileRouteTypes {
     | '/robux/$id'
     | '/api/public/check-robux-test-order'
     | '/api/public/confirm-robux-test-order'
-    | '/api/public/mercadopago-webhook'
     | '/api/public/verify-roblox-pin'
   id:
     | '__root__'
@@ -202,7 +190,6 @@ export interface FileRouteTypes {
     | '/_authenticated/robux/$id'
     | '/api/public/check-robux-test-order'
     | '/api/public/confirm-robux-test-order'
-    | '/api/public/mercadopago-webhook'
     | '/api/public/verify-roblox-pin'
   fileRoutesById: FileRoutesById
 }
@@ -215,7 +202,6 @@ export interface RootRouteChildren {
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   ApiPublicCheckRobuxTestOrderRoute: typeof ApiPublicCheckRobuxTestOrderRoute
   ApiPublicConfirmRobuxTestOrderRoute: typeof ApiPublicConfirmRobuxTestOrderRoute
-  ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
   ApiPublicVerifyRobloxPinRoute: typeof ApiPublicVerifyRobloxPinRoute
 }
 
@@ -312,13 +298,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicConfirmRobuxTestOrderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/mercadopago-webhook': {
-      id: '/api/public/mercadopago-webhook'
-      path: '/api/public/mercadopago-webhook'
-      fullPath: '/api/public/mercadopago-webhook'
-      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/verify-roblox-pin': {
       id: '/api/public/verify-roblox-pin'
       path: '/api/public/verify-roblox-pin'
@@ -357,7 +336,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProdutoSlugRoute: ProdutoSlugRoute,
   ApiPublicCheckRobuxTestOrderRoute: ApiPublicCheckRobuxTestOrderRoute,
   ApiPublicConfirmRobuxTestOrderRoute: ApiPublicConfirmRobuxTestOrderRoute,
-  ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
   ApiPublicVerifyRobloxPinRoute: ApiPublicVerifyRobloxPinRoute,
 }
 export const routeTree = rootRouteImport
