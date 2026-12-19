@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { syncPayment } from "@/lib/shop.functions";
+import { syncVerifiedPayment } from "@/lib/mercadopago.server";
 
 async function hmacHex(secret: string, message: string) {
   const enc = new TextEncoder();
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/api/public/mercadopago-webhook")({
         if (!ts || !v1) return new Response("unauthorized", { status: 401 });
         const manifest = `id:${id.toLowerCase()};${requestId ? `request-id:${requestId};` : ""}ts:${ts};`;
         if (!safeEqual(await hmacHex(secret, manifest), v1.toLowerCase())) return new Response("unauthorized", { status: 401 });
-        await syncPayment(id);
+        await syncVerifiedPayment(id);
         return new Response("ok");
       },
     },

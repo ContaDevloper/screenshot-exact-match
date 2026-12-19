@@ -53,28 +53,10 @@ export const getOrder = createServerFn({ method: "POST" })
     const { data: order } = await context.supabase
       .from("orders").select("*, products(name,slug,cover_url)").eq("id", data.id).maybeSingle();
     if (!order) throw new Error("Pedido não encontrado");
-    if (order.status === "pending" && order.mp_payment_id) {
-      const status = await syncPayment(order.mp_payment_id);
-      if (status) order.status = status;
-    }
+    // Esta consulta é somente leitura: apenas o webhook com assinatura válida
+    // pode confirmar o pagamento e liberar o arquivo.
     return order;
   });
-
-export async function syncPayment(paymentId: string): Promise<string | null> {
-  const token = process.env["MERCADOPAGO_ACCESS_TOKEN"];
-  if (!token) return null;
-  const res = await fetch(`${MP}/${encodeURIComponent(paymentId)}`, { headers: { Authorization: `Bearer ${token}` } });
-  if (!res.ok) return null;
-  const pay = await res.json();
-  const map: Record<string, string> = { approved: "paid", rejected: "failed", cancelled: "failed", expired: "failed" };
-  const status = map[pay.status];
-  if (!status || !pay.external_reference) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await supabaseAdmin.from("orders")
-    .update({ status, paid_at: status === "paid" ? new Date().toISOString() : null })
-    .eq("id", pay.external_reference).eq("mp_payment_id", String(pay.id)).eq("status", "pending");
-  return status;
-}
 
 export const getDownloadUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
