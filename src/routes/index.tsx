@@ -11,6 +11,7 @@ import {
   Map as MapIcon,
   Percent,
   ShieldCheck,
+  Snowflake,
   Wallet,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
@@ -18,6 +19,7 @@ import { productsQuery } from "@/lib/queries";
 import { ProductCard } from "@/components/ProductCard";
 import { BUYER_STEPS, StepGrid } from "@/components/HowItWorks";
 import { CATEGORIES } from "@/lib/catalog";
+import { ChristmasCampaign } from "@/components/christmas/ChristmasCampaign";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,14 +71,19 @@ function Home() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="eyebrow">Marketplace para criadores Roblox</p>
+            <p className="eyebrow flex items-center gap-2">
+              <Snowflake className="h-3.5 w-3.5 nrg-twinkle" aria-hidden="true" />
+              Especial de Natal · até 31/12
+            </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
               Sistemas prontos para o seu próximo jogo{" "}
-              <span className="text-energy">sem começar do zero</span>
+              <span className="text-holiday">neste Natal</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Scripts em Luau, jogos completos, mapas e interfaces criados por desenvolvedores
-              verificados. Você compra, recebe o arquivo e publica no seu jogo hoje.
+              verificados. Neste fim de ano, os vendedores que aderiram ao{" "}
+              <strong className="font-semibold text-foreground">Cupom de Natal</strong> liberaram
+              50% de desconto em Robux até 31/12.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/produtos" className="btn-energy px-6 py-3.5 text-sm">
@@ -158,6 +165,8 @@ function Home() {
         </div>
       </section>
 
+      <ChristmasCampaign />
+
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -200,7 +209,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Selecionados pela equipe</p>
+            <p className="eyebrow">Presentes escolhidos pela equipe</p>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">Em destaque</h2>
           </div>
           <Link to="/produtos" className="text-sm font-medium text-primary hover:underline">

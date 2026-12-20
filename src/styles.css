@@ -37,29 +37,32 @@
 
 :root {
   --radius: 0.65rem;
-  /* NRG — ink + electric lime */
-  --background: oklch(0.155 0.012 168);
-  --foreground: oklch(0.97 0.006 150);
-  --card: oklch(0.198 0.014 168);
-  --card-foreground: oklch(0.97 0.006 150);
-  --popover: oklch(0.2 0.014 168);
-  --popover-foreground: oklch(0.97 0.006 150);
-  --primary: oklch(0.88 0.19 122);
-  --primary-foreground: oklch(0.17 0.03 150);
-  --neon: oklch(0.84 0.11 190);
-  --secondary: oklch(0.245 0.016 168);
-  --secondary-foreground: oklch(0.97 0.006 150);
-  --muted: oklch(0.235 0.014 168);
-  --muted-foreground: oklch(0.72 0.014 160);
-  --accent: oklch(0.275 0.026 168);
-  --accent-foreground: oklch(0.97 0.006 150);
-  --success: oklch(0.8 0.17 145);
-  --destructive: oklch(0.63 0.21 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0.018 168);
-  --input: oklch(0.255 0.015 168);
-  --ring: oklch(0.88 0.19 122);
-  --gradient-energy: linear-gradient(115deg, oklch(0.9 0.2 124), oklch(0.85 0.12 185));
+  /* NRG — Especial de Natal: pinheiro profundo, dourado de fita e vermelho de laço */
+  --background: oklch(0.19 0.03 163);
+  --foreground: oklch(0.975 0.012 92);
+  --card: oklch(0.235 0.032 163);
+  --card-foreground: oklch(0.975 0.012 92);
+  --popover: oklch(0.24 0.032 163);
+  --popover-foreground: oklch(0.975 0.012 92);
+  --primary: oklch(0.855 0.145 88);
+  --primary-foreground: oklch(0.21 0.04 80);
+  --neon: oklch(0.87 0.08 198);
+  --secondary: oklch(0.275 0.034 163);
+  --secondary-foreground: oklch(0.975 0.012 92);
+  --muted: oklch(0.265 0.03 163);
+  --muted-foreground: oklch(0.78 0.022 110);
+  --accent: oklch(0.305 0.042 163);
+  --accent-foreground: oklch(0.975 0.012 92);
+  --success: oklch(0.8 0.15 148);
+  --destructive: oklch(0.585 0.19 24);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.345 0.036 163);
+  --input: oklch(0.275 0.03 163);
+  --ring: oklch(0.855 0.145 88);
+  --holiday-red: oklch(0.585 0.19 24);
+  --holiday-pine: oklch(0.34 0.062 158);
+  --gradient-energy: linear-gradient(115deg, oklch(0.9 0.15 92), oklch(0.79 0.15 62));
+  --gradient-holiday: linear-gradient(115deg, oklch(0.9 0.15 92), oklch(0.585 0.19 24));
   --shadow-glow: 0 12px 40px -18px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
@@ -73,6 +76,42 @@
 }
 @utility shadow-glow {
   box-shadow: var(--shadow-glow);
+}
+@utility bg-holiday {
+  background-image: var(--gradient-holiday);
+}
+@utility text-holiday {
+  background-image: var(--gradient-holiday);
+  background-clip: text;
+  color: transparent;
+}
+@utility chip-holiday {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  background-image: var(--gradient-holiday);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary-foreground);
+  white-space: nowrap;
+}
+@utility card-holiday {
+  background-color: var(--card);
+  border: 1px solid color-mix(in oklab, var(--primary) 38%, var(--border));
+  border-radius: var(--radius-xl);
+  box-shadow: 0 22px 60px -40px color-mix(in oklab, var(--primary) 75%, transparent);
+}
+@utility holiday-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 14px,
+    var(--holiday-red) 14px 28px,
+    var(--holiday-pine) 28px 42px
+  );
 }
 @utility eyebrow {
   font-family: var(--font-display);
@@ -205,14 +244,19 @@
     -webkit-font-smoothing: antialiased;
     background-image:
       radial-gradient(
-        circle at 12% -5%,
-        color-mix(in oklab, var(--primary) 9%, transparent),
-        transparent 42%
+        circle at 10% -8%,
+        color-mix(in oklab, var(--primary) 11%, transparent),
+        transparent 45%
       ),
       radial-gradient(
         circle at 92% 0%,
         color-mix(in oklab, var(--neon) 7%, transparent),
-        transparent 40%
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 50% 112%,
+        color-mix(in oklab, var(--holiday-red) 9%, transparent),
+        transparent 55%
       );
     background-attachment: fixed;
   }
@@ -226,5 +270,64 @@
   ::selection {
     background-color: color-mix(in oklab, var(--primary) 35%, transparent);
     color: var(--foreground);
+  }
+}
+
+/* Flocos de neve do especial de Natal (puro CSS, sem bloquear cliques) */
+.nrg-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+.nrg-snowflake {
+  position: absolute;
+  top: -6vh;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--foreground) 85%, transparent);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--neon) 55%, transparent);
+  opacity: 0;
+  animation-name: nrg-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes nrg-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.65);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 3vw), 108vh, 0);
+    opacity: 0;
+  }
+}
+.nrg-twinkle {
+  animation: nrg-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes nrg-twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nrg-snowflake,
+  .nrg-twinkle {
+    animation: none;
+  }
+  .nrg-snowflake {
+    opacity: 0.35;
   }
 }

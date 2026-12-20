@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canDownloadRobux, requirePurchaseConnection } from "./marketplace";
+import { hasChristmasCoupon, withChristmasCoupon } from "./christmas";
 import { isRobuxTestProduct } from "./robux-test";
 
 export const MAX_SELLER_FILE_BYTES = 100 * 1024 * 1024;
@@ -115,6 +116,30 @@ export const getRobuxOrder = createServerFn({ method: "POST" }).middleware([requ
     const { data: sale, error } = await context.supabase.from("robux_sales").select("*,products(name,slug)").eq("id", data.id).maybeSingle();
     if (error || !sale || sale.buyer_id !== context.userId) throw new Error("Pedido não encontrado");
     return sale;
+  });
+
+export const getChristmasCoupon = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.from("products").select("id,features").eq("seller_id", context.userId);
+    if (error) throw new Error("Não foi possível carregar o cupom de Natal.");
+    const rows = data ?? [];
+    return { published: rows.length, enabled: rows.some((p) => hasChristmasCoupon(p.features)) };
+  });
+
+export const setChristmasCoupon = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ enabled: z.boolean() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: rows, error } = await supabaseAdmin.from("products").select("id,features").eq("seller_id", context.userId);
+    if (error) throw new Error("Não foi possível carregar seus produtos.");
+    if (!rows?.length) throw new Error("Publique um produto para ativar o cupom de Natal.");
+    for (const row of rows) {
+      const { error: updateError } = await supabaseAdmin.from("products")
+        .update({ features: withChristmasCoupon(row.features, data.enabled) }).eq("id", row.id);
+      if (updateError) throw new Error("Não foi possível atualizar o cupom de Natal.");
+    }
+    return { updated: rows.length, enabled: data.enabled };
   });
 
 export const getRobuxDownload = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])

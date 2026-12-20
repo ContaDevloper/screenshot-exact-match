@@ -73,6 +73,10 @@ const faq = [
     a: "O vendedor recebe direto pelo Game Pass. A comissão de 10% é repassada à NRG depois de cada venda, com referência registrada no painel do vendedor e conferida pela equipe.",
   },
   {
+    q: "O que é o cupom de Natal de 50%?",
+    a: "É uma campanha opcional que vai até 31/12. Cada vendedor decide, no painel, se libera 50% de desconto em Robux nos próprios produtos. Com o cupom ativo, o produto recebe o selo Natal −50% e aparece pela metade do preço no catálogo e na página do produto. A comissão de 10% da NRG continua incidindo sobre a receita líquida da venda, já com o desconto aplicado.",
+  },
+  {
     q: "E quando a venda vem de um divulgador?",
     a: "Vendas indicadas por um divulgador parceiro descontam mais 10% do líquido, que fica com ele. Nesses casos o vendedor recebe 80% do líquido: a comissão da NRG continua em 10% e as taxas do Roblox não mudam.",
   },

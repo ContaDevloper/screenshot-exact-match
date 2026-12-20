@@ -5,8 +5,8 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
     <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="nrg-brand" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#d8ff63" />
-          <stop offset="100%" stopColor="#63e6cf" />
+          <stop offset="0%" stopColor="#ffd76a" />
+          <stop offset="100%" stopColor="#e0523f" />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill="url(#nrg-brand)" />

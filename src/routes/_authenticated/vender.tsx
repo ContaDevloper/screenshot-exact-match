@@ -15,6 +15,7 @@ import {
 import { SellerProductList, type SellerListing } from "@/components/seller/SellerProductList";
 import { SellerRecentSales } from "@/components/seller/SellerRecentSales";
 import { SellerWithdrawals } from "@/components/seller/SellerWithdrawals";
+import { SellerChristmasCoupon } from "@/components/seller/SellerChristmasCoupon";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES } from "@/lib/catalog";
 import {
@@ -187,6 +188,7 @@ function Seller() {
         {tab === "overview" && (
           <div className="space-y-6">
             <SellerStats listings={data} />
+            <SellerChristmasCoupon />
             <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
               <SellerRecentSales />
               <SellerTutorial />

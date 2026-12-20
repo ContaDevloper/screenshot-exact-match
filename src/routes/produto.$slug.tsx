@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   Check,
   Clock,
+  Gift,
   Lock,
   MessageCircle,
   QrCode,
@@ -15,6 +16,12 @@ import {
 import { toast } from "sonner";
 import { productQuery } from "@/lib/queries";
 import { coverOf, productPrice } from "@/lib/catalog";
+import { formatRobux } from "@/lib/marketplace";
+import {
+  CHRISTMAS_COUPON_FEATURE,
+  christmasCouponPrice,
+  hasChristmasCoupon,
+} from "@/lib/christmas";
 import { startRobuxPurchase } from "@/lib/marketplace.functions";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -76,6 +83,8 @@ function ProductPage() {
 
   const images = [coverOf(p), ...p.gallery];
   const isFlyingWoodTest = slug === ROBUX_TEST_PRODUCT_SLUG;
+  const coupon = hasChristmasCoupon(p.features);
+  const features = p.features.filter((f) => f !== CHRISTMAS_COUPON_FEATURE);
 
   const buy = async () => {
     if (!user) {
@@ -151,11 +160,11 @@ function ProductPage() {
             </p>
           </div>
 
-          {p.features.length > 0 && (
+          {features.length > 0 && (
             <div className="mt-8 rounded-xl border border-border bg-card p-5">
               <h2 className="text-base font-bold">O que está incluso</h2>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                {p.features.map((f) => (
+                {features.map((f) => (
                   <li key={f} className="flex gap-2 text-sm text-muted-foreground">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                     {f}
@@ -189,13 +198,34 @@ function ProductPage() {
             {p.short_description}
           </p>
 
-          <div className="mt-6 rounded-xl border border-border bg-background/60 p-4">
+          <div
+            className={`mt-6 rounded-xl border p-4 ${
+              coupon ? "border-primary/45 bg-primary/8" : "border-border bg-background/60"
+            }`}
+          >
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Pagamento em Robux
+              {coupon ? "Preço com o cupom de Natal" : "Pagamento em Robux"}
             </p>
-            <p className="mt-1 font-display text-3xl font-extrabold text-primary">
-              {productPrice(p)}
-            </p>
+            {coupon && p.price_robux !== null ? (
+              <>
+                <p className="mt-1 flex flex-wrap items-baseline gap-2">
+                  <span className="font-display text-3xl font-extrabold text-primary">
+                    {formatRobux(christmasCouponPrice(p.price_robux))}
+                  </span>
+                  <span className="text-sm text-muted-foreground line-through">
+                    {formatRobux(p.price_robux)}
+                  </span>
+                </p>
+                <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                  <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                  Cupom de Natal: 50% off até 31/12
+                </p>
+              </>
+            ) : (
+              <p className="mt-1 font-display text-3xl font-extrabold text-primary">
+                {productPrice(p)}
+              </p>
+            )}
             <p className="mt-1 text-xs text-muted-foreground">
               Cobrança feita pelo Game Pass do produto.
             </p>

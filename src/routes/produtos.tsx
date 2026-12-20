@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Gift, Search, SlidersHorizontal, X } from "lucide-react";
 import { z } from "zod";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard } from "@/components/ProductCard";
@@ -58,6 +58,10 @@ function Produtos() {
             Tudo revisado pela equipe NRG antes de ser publicado. Entrega liberada após a
             confirmação do pagamento.
           </p>
+          <span className="chip-holiday mt-4">
+            <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+            Cupom de Natal: 50% off até 31/12 nos produtos participantes
+          </span>
         </div>
         <p className="text-sm text-muted-foreground">
           {isLoading

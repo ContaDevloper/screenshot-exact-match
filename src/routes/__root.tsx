@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
+import { ChristmasBanner } from "../components/christmas/ChristmasBanner";
+import { Snowfall } from "../components/christmas/Snowfall";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -127,11 +129,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <ChristmasBanner />
       <SiteHeader />
       <main>
         <Outlet />
       </main>
       <SiteFooter />
+      <Snowfall />
       <Toaster theme="dark" richColors />
     </QueryClientProvider>
   );
